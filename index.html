@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa neuronal pensum 3224</title>
+<meta name="claude:search" content="Mapa conceptual animado tipo red neuronal del plan de estudios 3224 de Tecnología en Gestión Catastral: 38 cursos en seis niveles como capas, prerrequisitos como sinapsis y asignaturas nodo como puntos de control de los resultados de aprendizaje globales. Se toca un curso o un RAG para ver qué cursos aportan, qué requisitos llegan y qué se abre. Compara la propuesta de 6 RAG con la del informe de 7 RAG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical diagram for a curriculum committee
+   IDEA a neural network: semesters are layers, courses are neurons, prerequisites are synapses
+   PICTURE the whole network, control nodes lit in RAG colours, signals travelling toward them
+   COLOUR Colmayor green band, white ground (deep green at night), six RAG hues, orange for suggestions
+   TYPE Josefin Sans + Nunito Sans
+   LAYOUT title band with controls; network full width with side panel; panel below under 980px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a2423);--ink:light-dark(#10302e,#e4f1ee);--mut:light-dark(#566e6b,#a3bdb9);--line:light-dark(#2c5a57,#8cc3ba);--node:light-dark(#ffffff,#0f3533);--band:light-dark(#185755,#0d3836);--panel:light-dark(#eef6f4,#102f2d);--rule:light-dark(#cfe0dd,#24504c);--acc:#F7A500;--tr:light-dark(#e6eeed,#1b3d3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--band);color:#fff;padding:22px max(2vw,16px) 18px}
+.top .in{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:end}
+h1{font:700 clamp(30px,3.6vw,46px)/1.05 "Josefin Sans",sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lede{margin:8px 0 0;max-width:68ch;color:#d9ece8;font-size:16px}
+.seg{display:flex;border:1px solid #ffffff66;border-radius:999px;padding:3px;gap:2px}
+.seg button{font:600 15px "Nunito Sans",sans-serif;color:#fff;background:none;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:#1d1d1b}
+.bar{max-width:1440px;margin:0 auto;padding:14px max(2vw,16px) 4px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;font:600 14px "Nunito Sans",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:9px 14px 9px 10px;min-height:44px;cursor:pointer}
+.chip i{width:14px;height:14px;border-radius:50%;flex:none}
+.chip[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.chip:focus-visible,.seg button:focus-visible,.tog:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.tog{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);min-height:44px;padding:0 6px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:#185755}
+.sp{flex:1}
+.wrap{max-width:1440px;margin:0 auto;padding:8px max(2vw,16px) 28px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:14px;background:var(--bg)}
+#net{display:block;width:100%;min-width:880px;height:auto;user-select:none}
+#net text{font-family:"Nunito Sans",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.ch{font:700 15px "Josefin Sans",sans-serif;fill:var(--ink)}
+.cs{font-size:12px;fill:var(--mut)}
+.e{fill:none;transition:opacity .25s}
+.pr{stroke:var(--line);stroke-width:1.4;opacity:.55}
+.sg{stroke:var(--acc);stroke-width:2;stroke-dasharray:6 4}
+.ap{stroke-width:1.4;stroke-dasharray:2 5;opacity:.5}
+.ahp{fill:var(--line)}.ahs{fill:var(--acc)}
+.n{cursor:pointer;transition:opacity .25s}
+.n .b{fill:var(--node);stroke:var(--line);stroke-width:1.6}
+.n.tr .b{fill:var(--tr);stroke:var(--mut);stroke-width:1}
+.n.de .b{stroke-dasharray:3 3;stroke-width:2}
+.n.nr .b{stroke:var(--mut);stroke-dasharray:1 3;stroke-width:2}
+.n.ct .b{stroke-width:3;stroke-dasharray:none}
+.n .glow{opacity:.18}
+.lb{font-size:12px;fill:var(--ink)}
+.n.tr .lb{fill:var(--mut)}
+.n.ct .lb{font-weight:700}
+.bd{font:700 11px "Nunito Sans",sans-serif;fill:#fff;stroke:none!important;pointer-events:none}
+.n:focus{outline:none}.n:focus-visible .b{stroke:var(--acc);stroke-width:4}
+#net.focus .e:not(.on),#net.focus .n:not(.on){opacity:.1}
+.e.on{opacity:1;stroke-width:2.4}
+.n.me .b{stroke:var(--acc);stroke-width:4}
+.pu{fill:var(--line);pointer-events:none}
+.intro .n{animation:pop .55s both;animation-delay:calc(var(--l)*.2s)}
+.intro .e{animation:fade .8s both;animation-delay:calc(var(--l)*.2s + .25s)}
+.n{transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+@keyframes fade{from{opacity:0}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);padding:10px 4px 0}
+.leg span{display:inline-flex;align-items:center;gap:7px}
+.leg svg{flex:none}
+.note{font-size:13px;color:var(--mut);margin:6px 4px 0}
+aside{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:18px 18px 20px}
+aside h2{font:700 24px/1.1 "Josefin Sans",sans-serif;margin:4px 0 10px;letter-spacing:-.01em}
+aside h3{font:700 16px "Nunito Sans",sans-serif;margin:16px 0 6px}
+aside p{margin:6px 0}
+.code{font-size:13px;color:var(--mut);margin:0}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.kv div{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:8px 10px}
+.kv b{display:block;font:700 26px/1.1 "Josefin Sans",sans-serif}
+.kv small{font-size:13px;color:var(--mut)}
+.box{border-left:4px solid var(--c,#185755);background:var(--bg);border-radius:0 10px 10px 0;padding:10px 12px;margin:10px 0}
+ul.ls{list-style:none;padding:0;margin:6px 0}
+ul.ls li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--rule);font-size:15px}
+ul.ls li em{font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap}
+ul.ls li em.ok{color:light-dark(#1f7a3a,#7ed69a)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;color:#fff}
+.warn{color:light-dark(#9a5b00,#f7c35a);font-weight:700}
+body.big .lede,body.big .leg,body.big .note{display:none}
+body.big .top{padding:8px max(1vw,12px)}
+body.big h1{font-size:26px}
+body.big .top .in,body.big .bar,body.big .wrap{max-width:none}
+body.big .bar{padding:6px max(1vw,12px) 2px}
+body.big .wrap{padding:6px max(1vw,12px) 10px;grid-template-columns:minmax(0,1fr) 300px}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}.top .in{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.intro .n,.intro .e{animation:none}.e,.n{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<div><h1>Mapa neuronal del pensum 3224</h1>
+<p class="lede">Tecnología en Gestión Catastral: 38 cursos en 6 niveles, como capas de una red. Las asignaturas nodo son los puntos de control de cada RAG. Las líneas sólidas son prerrequisitos y las punteadas, aportes de un curso a su nodo.</p></div>
+<div class="seg" role="group" aria-label="Esquema de RAG"><button id="bp" aria-pressed="true">Propuesta 6 RAG</button><button id="bi" aria-pressed="false">Informe 7 RAG</button></div>
+</div></header>
+<div class="bar" id="bar">
+<span id="chips" style="display:contents"></span>
+<span class="sp"></span>
+<label class="tog"><input type="checkbox" id="tpr" checked> Prerrequisitos</label>
+<label class="tog"><input type="checkbox" id="tap" checked> Aportes</label>
+<label class="tog"><input type="checkbox" id="tsg"> Requisitos sugeridos</label>
+<button class="chip" id="all">Ver todo</button>
+<button class="chip" id="fs" style="background:#F7A500;color:#1d1d1b;border-color:#F7A500">Pantalla completa</button>
+</div>
+<main class="wrap">
+<section>
+<div class="scroll" id="box"><svg id="net" role="img" aria-label="Red de los 38 cursos del pensum 3224 con prerrequisitos, asignaturas nodo y aportes a cada RAG"></svg></div>
+<div class="leg">
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6"/></svg>Prerrequisito</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#C2185B" stroke-width="1.6" stroke-dasharray="2 5"/></svg>Aporte al nodo (color del RAG)</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#F7A500" stroke-width="2" stroke-dasharray="6 4"/></svg>Requisito sugerido</span>
+<span><svg width="22" height="22"><circle cx="11" cy="11" r="9" fill="#C2185B"/></svg>Asignatura nodo · punto de control</span>
+<span><svg width="22" height="22"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></svg>Sin continuidad (no es requisito de nada)</span>
+<span><svg width="22" height="22"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="1 3"/></svg>Sin RAG asignado</span>
+</div>
+<p class="note">Malla: plan 3224 publicado en colmayor.edu.co. Vista "Propuesta 6 RAG": borrador del 11-dic-2026 para el comité. Vista "Informe 7 RAG": nodos y aportes del informe de seguimiento de RA 2026.</p>
+</section>
+<aside id="pan" aria-live="polite"></aside>
+</main>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const C=[
+{id:'TGC111',n:'Dibujo',s:'Dibujo',l:1,c:2,h:'TP4'},
+{id:'FAI020',n:'Geometría',s:'Geometría',l:1,c:3,h:'TP4'},
+{id:'TGC113',n:'Geografía y Cartografía',s:'Geografía y cartografía',l:1,c:3,h:'TP4'},
+{id:'TGC112',n:'Bases de Datos',s:'Bases de datos',l:1,c:2,h:'TP4'},
+{id:'FAI001',n:'Matemáticas Operativas',s:'Matemáticas operativas',l:1,c:3,h:'T4'},
+{id:'INS002',n:'Formación Democrática y Ciudadana',s:'Formación democrática',l:1,c:2,h:'T2',tr:1},
+{id:'INS101',n:'Inglés I',s:'Inglés I',l:1,c:1,h:'TP3',tr:1},
+{id:'TGC223',n:'Manejo de Instrumentos Digitales',s:'Manejo de instrumentos',l:2,c:2,h:'TP4'},
+{id:'FAI010',n:'Topografía',s:'Topografía',l:2,c:3,h:'TP6'},
+{id:'TGC222',n:'Dibujo Arquitectónico',s:'Dibujo arquitectónico',l:2,c:3,h:'TP4'},
+{id:'FAI006',n:'Estadística',s:'Estadística',l:2,c:3,h:'T4'},
+{id:'TGC221',n:'Fundamentos de Materiales y Sistemas Constructivos',s:'Materiales y sist. constructivos',l:2,c:2,h:'TP4'},
+{id:'TGC224',n:'Ordenamiento Territorial con Enfoque Multipropósito',s:'OT multipropósito',l:2,c:2,h:'T4'},
+{id:'INS009',n:'Electiva I',s:'Electiva I',l:2,c:2,h:'T2',tr:1},
+{id:'TGC333',n:'Dibujo Topográfico',s:'Dibujo topográfico',l:3,c:3,h:'TP4'},
+{id:'FAI019',n:'Sistemas de Información Geográfica',s:'SIG',l:3,c:3,h:'TP4'},
+{id:'TGC332',n:'Optativa I',s:'Optativa I',l:3,c:3,h:'TP4'},
+{id:'TGC331',n:'Principios Jurídicos Inmobiliarios',s:'Principios jurídicos',l:3,c:2,h:'T4'},
+{id:'TGC334',n:'Fundamentos de Metodología de la Investigación',s:'Metodología investigación',l:3,c:3,h:'TP4'},
+{id:'INS102',n:'Inglés II',s:'Inglés II',l:3,c:1,h:'TP3',tr:1},
+{id:'INS010',n:'Electiva II',s:'Electiva II',l:3,c:2,h:'T2',tr:1},
+{id:'TGC443',n:'Análisis Espacial',s:'Análisis espacial',l:4,c:3,h:'TP4'},
+{id:'TGC441',n:'Publicación de Datos SIG',s:'Publicación datos SIG',l:4,c:2,h:'TP4'},
+{id:'TGC444',n:'Optativa II',s:'Optativa II',l:4,c:3,h:'TP4'},
+{id:'TGC442',n:'Legislación Catastral',s:'Legislación catastral',l:4,c:2,h:'T4'},
+{id:'TGC445',n:'Diagnóstico de Proyectos Catastrales',s:'Diagnóstico de proyectos',l:4,c:2,h:'T2'},
+{id:'FAI016',n:'Ética',s:'Ética',l:4,c:2,h:'T2',tr:1},
+{id:'INS103',n:'Inglés III',s:'Inglés III',l:4,c:1,h:'TP3',tr:1},
+{id:'INS011',n:'Electiva III',s:'Electiva III',l:4,c:2,h:'T2',tr:1},
+{id:'TGC552',n:'Fundamentos de Fotogrametría y Fotointerpretación',s:'Fotogrametría',l:5,c:3,h:'TP4'},
+{id:'TGC551',n:'Geoestadística',s:'Geoestadística',l:5,c:3,h:'TP4'},
+{id:'TGC556',n:'Optativa III',s:'Optativa III',l:5,c:3,h:'TP4'},
+{id:'TGC554',n:'Valoración Catastral Urbana y Rural',s:'Valoración catastral',l:5,c:2,h:'T4'},
+{id:'TGC553',n:'Valoración Inmobiliaria',s:'Valoración inmobiliaria',l:5,c:2,h:'T4'},
+{id:'TGC555',n:'Formulación de Proyectos Catastrales',s:'Formulación de proyectos',l:5,c:2,h:'T2'},
+{id:'INS104',n:'Inglés IV',s:'Inglés IV',l:5,c:1,h:'TP3',tr:1},
+{id:'FAI017',n:'Práctica Laboral',s:'Práctica laboral',l:6,c:14,h:'P40',yf:.42},
+{id:'FAI015',n:'Emprendimiento e Innovación',s:'Emprendimiento e innovación',l:6,c:3,h:'T4',yf:.84}
+];
+const B={};C.forEach(c=>B[c.id]=c);
+const PRE={TGC222:['FAI020','TGC111'],FAI006:['FAI001'],TGC223:['FAI020','TGC111'],FAI010:['FAI020','TGC111'],TGC333:['TGC223','FAI010'],TGC334:['TGC224'],INS102:['INS101'],TGC331:['TGC224'],FAI019:['TGC113','TGC222'],TGC332:['TGC224'],TGC443:['FAI019'],TGC445:['TGC334'],INS103:['INS102'],TGC442:['TGC331'],TGC441:['FAI019'],TGC444:['TGC332'],TGC555:['TGC445'],TGC552:['TGC443'],TGC551:['TGC443'],INS104:['INS103'],TGC554:['TGC442'],TGC553:['TGC442'],TGC556:['TGC444'],FAI017:['TGC551','TGC552','TGC553','TGC554','TGC556','TGC555']};
+const BASE=[];Object.keys(PRE).forEach(t=>PRE[t].forEach(s=>BASE.push([s,t])));
+const SUG=[['FAI006','TGC551','Estadística como requisito de Geoestadística'],['TGC112','FAI019','Bases de Datos como requisito de SIG'],['TGC221','TGC554','Materiales como requisito de Valoración Catastral'],['TGC442','TGC445','Legislación como correquisito de Diagnóstico']];
+const K={1:'#E08A00',2:'#1592A6',3:'#C2185B',4:'#4E5FD0',5:'#5E9B1C',6:'#8A4FB0',7:'#D0452F'};
+const to=(arr,t)=>arr.map(f=>[f,t]);
+const S={
+p:[
+{k:1,c:K[1],t:'Medición, cuantificación y representación',d:'Resuelve problemas de medición, cuantificación y representación del territorio aplicando procedimientos matemáticos, geométricos y estadísticos, y técnicas topográficas y de representación gráfica.',nodes:['TGC333'],a:to(['FAI001','FAI020','TGC111','FAI006','TGC222','TGC223','FAI010'],'TGC333')},
+{k:2,c:K[2],t:'Análisis de información geoespacial',d:'Analiza información territorial integrando datos espaciales y alfanuméricos mediante SIG, fotogrametría y geoestadística, seleccionando herramientas según escala, precisión y condiciones del territorio.',nodes:['TGC443','TGC552'],a:to(['TGC113','TGC112','FAI019'],'TGC443').concat(to(['TGC441','TGC551','TGC556'],'TGC552'))},
+{k:3,c:K[3],t:'Información predial física y económica',d:'Gestiona la información física, económica y fiscal de los predios en formación, actualización y conservación, con reconocimiento predial, calificación de construcciones y valoración, verificando calidad y trazabilidad.',nodes:['TGC554'],a:to(['TGC224','TGC221','FAI010','FAI019','TGC553','TGC332'],'TGC554')},
+{k:4,c:K[4],t:'Información jurídica y registral',d:'Relaciona la información jurídica, registral y física de los predios interpretando la normativa catastral y de ordenamiento, folios y títulos, para identificar inconsistencias y sustentar actuaciones técnicas.',nodes:['TGC442'],a:to(['TGC224','TGC331','TGC444'],'TGC442')},
+{k:5,c:K[5],t:'Investigación aplicada al territorio',d:'Formula preguntas investigables y analiza problemas del territorio con procedimientos básicos de investigación y participación de los actores, para sustentar propuestas de solución.',nodes:['TGC555'],a:to(['TGC224','TGC334','TGC445','FAI015'],'TGC555')},
+{k:6,c:K[6],t:'Desempeño profesional, ético y comunicativo',d:'Integra conocimientos en actividades de gestión catastral en contextos laborales y comunitarios, en equipos interdisciplinarios, comunicando resultados y actuando con ética y reserva.',nodes:['FAI017'],a:to(['INS002','FAI016','FAI015','INS104','INS011'],'FAI017')}
+],
+i:[
+{k:1,c:K[1],t:'Análisis cuantitativo',d:'Analiza datos cuantitativos de situaciones territoriales mediante las ciencias básicas, para interpretar resultados y sustentar conclusiones.',nodes:['TGC551'],a:to(['FAI001','FAI020','FAI006','TGC443','TGC553'],'TGC551')},
+{k:2,c:K[7],t:'Técnicas y tecnologías',d:'Aplica las ciencias básicas para seleccionar y utilizar técnicas y herramientas tecnológicas en la solución de problemas territoriales.',nodes:['TGC555'],a:to(['FAI010','FAI019','TGC443','TGC552'],'TGC555')},
+{k:3,c:K[3],t:'Información predial',d:'Gestiona información física, jurídica, económica y fiscal de los predios en formación, actualización o conservación, con trazabilidad.',nodes:['TGC554'],a:to(['TGC112','TGC113','FAI010','FAI019','TGC331','TGC442'],'TGC554')},
+{k:4,c:K[2],t:'SIG y análisis territorial',d:'Analiza información territorial con SIG, integrando datos espaciales y alfanuméricos para productos que apoyen decisiones.',nodes:['TGC443'],a:to(['FAI019','TGC441','TGC552','TGC551'],'TGC443')},
+{k:5,c:K[4],t:'Normativa',d:'Analiza situaciones catastrales interpretando la normativa y la información física y jurídica de los predios, para sustentar actuaciones técnicas.',nodes:['TGC445'],a:to(['TGC331','TGC442'],'TGC445')},
+{k:6,c:K[6],t:'Desempeño laboral',d:'Integra conocimientos técnicos, cartográficos, tecnológicos, jurídicos e investigativos en la gestión catastral, en equipo y comunicando resultados.',nodes:['FAI017'],a:[]},
+{k:7,c:K[5],t:'Investigación',d:'Formula preguntas investigables y analiza problemas del territorio con procedimientos básicos de investigación, para sustentar propuestas de solución.',nodes:['TGC555'],a:to(['TGC334','TGC445','FAI015'],'TGC555')}
+]};
+const svg=document.getElementById('net'),box=document.getElementById('box'),pan=document.getElementById('pan'),chips=document.getElementById('chips');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sch='p',showPr=true,showAp=true,showSg=false,sel=null,W=1000,H=640,first=true,P=[];
+const edges=()=>{const e=BASE.map(x=>({s:x[0],t:x[1],k:'pr'}));if(showSg)SUG.forEach(x=>e.push({s:x[0],t:x[1],k:'sg'}));return e};
+function maps(){const su={},pr={};edges().forEach(e=>{(su[e.s]=su[e.s]||[]).push(e.t);(pr[e.t]=pr[e.t]||[]).push(e.s)});return{su,pr}}
+function reach(id,m){const o=new Set(),st=[id];while(st.length){const x=st.pop();(m[x]||[]).forEach(y=>{if(!o.has(y)){o.add(y);st.push(y)}})}return o}
+const R=()=>S[sch];
+const ctrlOf=id=>R().filter(r=>r.nodes.includes(id));
+const tribOf=id=>R().filter(r=>r.a.some(x=>x[0]===id));
+const isTr=c=>!!c.tr;
+function deadEnds(){const {su}=maps();return C.filter(c=>!isTr(c)&&c.l<6&&!(su[c.id]||[]).length)}
+function noRag(){return C.filter(c=>!ctrlOf(c.id).length&&!tribOf(c.id).length)}
+function hrs(h){const n=h.replace(/\D/g,'');return h[0]==='P'?n+' h de práctica':h.startsWith('TP')?n+' h teórico-prácticas':n+' h teóricas'}
+function wrap(s,m){const w=s.split(' '),o=[];let l='';w.forEach(x=>{if((l+' '+x).trim().length>m&&l){o.push(l);l=x}else l=(l+' '+x).trim()});o.push(l);return o}
+function rad(c){const ct=ctrlOf(c.id).length;let r=c.c>=14?24:isTr(c)?6.5:7+c.c*1.5;return ct?Math.max(r,ct>1?18:15):r}
+function layout(){const L=70,Rm=86,T=70,Bm=34,cw=(W-L-Rm)/5;for(let l=1;l<=6;l++){const col=C.filter(c=>c.l===l);col.forEach((c,j)=>{const yf=c.yf!=null?c.yf:(j+.5)/col.length;c.x=L+(l-1)*cw;c.y=T+yf*(H-T-Bm);c.r=rad(c)})}}
+function pth(a,b){const dx=b.x-a.x;if(dx>4){const x1=a.x+a.r,x2=b.x-b.r,m=(x2-x1)*.5;return`M${x1},${a.y}C${x1+m},${a.y} ${x2-m},${b.y} ${x2},${b.y}`}if(dx<-4){const x1=a.x-a.r,x2=b.x+b.r,m=Math.max(40,(x1-x2)*.5);return`M${x1},${a.y}C${x1-m},${a.y} ${x2+m},${b.y} ${x2},${b.y}`}const bx=a.x+Math.max(a.r,b.r)+52;return`M${a.x+a.r},${a.y}C${bx},${a.y} ${bx},${b.y} ${b.x+b.r},${b.y}`}
+function render(){
+W=Math.max(880,box.clientWidth);H=document.body.classList.contains('big')?Math.round(Math.max(620,innerHeight-box.getBoundingClientRect().top-16)):Math.round(Math.max(620,Math.min(780,W*.6)));layout();P=[];
+const dead=new Set(deadEnds().map(c=>c.id)),nr=new Set(sch==='i'?noRag().map(c=>c.id):[]);
+let o=`<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="ahp" d="M0,0L8,4L0,8z"/></marker><marker id="as" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="ahs" d="M0,0L8,4L0,8z"/></marker></defs>`;
+for(let l=1;l<=6;l++){const col=C.filter(c=>c.l===l),cr=col.reduce((a,c)=>a+c.c,0);o+=`<text class="ch" x="${col[0].x}" y="26" text-anchor="middle">Nivel ${l}</text><text class="cs" x="${col[0].x}" y="44" text-anchor="middle">${cr} créditos</text>`}
+o+=`<g id="gpr"${showPr?'':' style="display:none"'}>`+BASE.map(([s,t])=>`<path class="e pr" data-k="pr" data-s="${s}" data-t="${t}" style="--l:${B[s].l}" marker-end="url(#ah)" d="${pth(B[s],B[t])}"/>`).join('')+'</g>';
+o+=`<g id="gsg"${showSg?'':' style="display:none"'}>`+SUG.map(([s,t])=>`<path class="e sg" data-k="sg" data-s="${s}" data-t="${t}" style="--l:${B[s].l}" marker-end="url(#as)" d="${pth(B[s],B[t])}"/>`).join('')+'</g>';
+o+=`<g id="gap"${showAp?'':' style="display:none"'}>`+R().map(r=>r.a.map(([s,t])=>`<path class="e ap" data-k="ap" data-r="${r.k}" data-c="${r.c}" data-s="${s}" data-t="${t}" style="--l:${B[s].l};stroke:${r.c}" d="${pth(B[s],B[t])}"/>`).join('')).join('')+'</g>';
+o+='<g id="gn">'+C.map(c=>{const ct=ctrlOf(c.id),tb=tribOf(c.id);let cls='n';if(isTr(c))cls+=' tr';if(dead.has(c.id))cls+=' de';if(nr.has(c.id))cls+=' nr';if(ct.length)cls+=' ct';
+let g=`<g class="${cls}" data-id="${c.id}" tabindex="0" role="button" aria-label="${c.n}" style="--l:${c.l}">`;
+if(ct.length)g+=`<circle class="glow" cx="${c.x}" cy="${c.y}" r="${c.r+10}" fill="${ct[0].c}"/>`+(ct[1]?`<circle cx="${c.x}" cy="${c.y}" r="${c.r+4}" fill="none" stroke="${ct[1].c}" stroke-width="4"/>`:'');
+g+=`<circle class="b" cx="${c.x}" cy="${c.y}" r="${c.r}"${ct.length?` style="fill:${ct[0].c};stroke:${ct[0].c}"`:''}/>`;
+tb.forEach((r,i)=>{const a=(-55+i*32)*Math.PI/180;g+=`<circle cx="${(c.x+Math.cos(a)*(c.r+4)).toFixed(1)}" cy="${(c.y+Math.sin(a)*(c.r+4)).toFixed(1)}" r="3.4" fill="${r.c}"/>`});
+if(ct.length)g+=`<text class="bd" x="${c.x}" y="${c.y+4}" text-anchor="middle">${ct.map(r=>'R'+r.k).join('·')}</text>`;
+const ln=wrap(c.s,16);g+=`<text class="lb" x="${c.x}" y="${c.y+c.r+15}" text-anchor="middle">`+ln.map((t,i)=>`<tspan x="${c.x}" dy="${i?13:0}">${t}</tspan>`).join('')+'</text></g>';return g}).join('')+'</g><g id="pl"></g>';
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;
+if(first&&!RM){svg.classList.add('intro');setTimeout(()=>svg.classList.remove('intro'),2400)}first=false;apply()}
+function mark(el,c){el.classList.add(...c)}
+function apply(){
+svg.querySelectorAll('.on,.me').forEach(e=>e.classList.remove('on','me'));
+if(!sel){svg.classList.remove('focus');panel0();return}
+svg.classList.add('focus');const on=new Set();const els=[...svg.querySelectorAll('.e')];
+if(sel.t==='c'){const {su,pr}=maps(),up=reach(sel.id,pr),dn=reach(sel.id,su),U=new Set([sel.id,...up]),D=new Set([sel.id,...dn]);[sel.id,...up,...dn].forEach(x=>on.add(x));
+els.forEach(e=>{const s=e.dataset.s,t=e.dataset.t,k=e.dataset.k;if(k!=='ap'){if((U.has(s)&&U.has(t))||(D.has(s)&&D.has(t)))mark(e,['on'])}else if(s===sel.id||t===sel.id){mark(e,['on']);on.add(s);on.add(t)}});panelC(sel.id,up,dn)}
+else{const r=R().find(x=>x.k===sel.k);r.nodes.forEach(x=>on.add(x));r.a.forEach(([s])=>on.add(s));els.forEach(e=>{if(e.dataset.k==='ap'?+e.dataset.r===r.k:(on.has(e.dataset.s)&&on.has(e.dataset.t)))mark(e,['on'])});panelR(r)}
+svg.querySelectorAll('.n').forEach(n=>{if(on.has(n.dataset.id))n.classList.add('on');if(sel.t==='c'&&n.dataset.id===sel.id)n.classList.add('me')});
+chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',sel&&sel.t==='r'&&+b.dataset.k===sel.k?'true':'false'))}
+const nm=id=>B[id].n;
+const tag=r=>`<span class="tag" style="background:${r.c}">RAG${r.k}</span>`;
+function reachInfo(r){const {pr}=maps();const anc=new Set();r.nodes.forEach(n=>reach(n,pr).forEach(x=>anc.add(x)));const trib=[...new Set(r.a.map(x=>x[0]))];return{trib,ok:trib.filter(t=>anc.has(t))}}
+function panel0(){const {su}=maps(),ot=reach('TGC224',su).size,de=deadEnds(),nr=noRag(),nodes=new Set(R().flatMap(r=>r.nodes));
+pan.innerHTML=`<p class="code">${sch==='p'?'Propuesta 6 RAG':'Informe 7 RAG'}</p><h2>Cómo se conecta la malla</h2>
+<div class="kv"><div><b>38</b><small>cursos · 100 créditos</small></div><div><b>${edges().length}</b><small>prerrequisitos${showSg?' (con sugeridos)':''}</small></div><div><b>${nodes.size}</b><small>asignaturas nodo</small></div><div><b>${ot}</b><small>cursos dependen de OT multipropósito</small></div></div>
+<h3>Sin continuidad</h3><p>${de.map(c=>c.n).join(', ')||'Ninguno'}.</p>
+<h3>Sin RAG en esta vista</h3><p>${nr.length?nr.map(c=>c.n).join(', ')+'.':'Todos los cursos aportan a un RAG.'}</p>
+<p class="code" style="margin-top:14px">Toca un curso para ver sus requisitos y aportes, o un RAG para ver su punto de control.</p>`}
+function panelC(id,up,dn){const c=B[id],ct=ctrlOf(id),tb=tribOf(id),{su,pr}=maps();
+let h=`<p class="code">${c.id} · Nivel ${c.l} · ${c.c} créditos · ${hrs(c.h)}</p><h2>${c.n}</h2>`;
+h+=`<ul class="ls"><li>Requisitos<em>${(pr[id]||[]).map(nm).join(', ')||'ninguno'}</em></li><li>Es requisito de<em>${(su[id]||[]).map(nm).join(', ')||'ninguno'}</em></li><li>Cadena anterior<em>${up.size} cursos</em></li><li>Abre en cadena<em>${dn.size} cursos</em></li></ul>`;
+ct.forEach(r=>{const ri=reachInfo(r);h+=`<div class="box" style="--c:${r.c}">${tag(r)} <b>Punto de control</b><p>${r.d}</p><p>Aportes que llegan por requisito: <b>${ri.ok.length} de ${ri.trib.length}</b></p></div>`});
+if(tb.length)h+=`<h3>Aporta a</h3>`+tb.map(r=>`<p>${tag(r)} ${r.nodes.map(nm).join(' / ')}</p>`).join('');
+if(!ct.length&&!tb.length)h+=`<p class="warn">Sin RAG asignado en esta vista.</p>`;
+if(!isTr(c)&&c.l<6&&!(su[id]||[]).length)h+=`<p class="warn">No es requisito de ningún curso.</p>`;
+pan.innerHTML=h}
+function panelR(r){const ri=reachInfo(r);let h=`<p class="code">${sch==='p'?'Propuesta 6 RAG':'Informe 7 RAG'}</p><h2 style="color:${r.c}">RAG${r.k}. ${r.t}</h2><p>${r.d}</p>`;
+h+=`<div class="box" style="--c:${r.c}"><b>Punto de control:</b> ${r.nodes.map(nm).join(' y ')}${r.nodes.map(x=>` <span class="code">(N${B[x].l})</span>`).join('')}</div>`;
+if(ri.trib.length){h+=`<h3>Cursos que aportan · ${ri.ok.length} de ${ri.trib.length} llegan por requisito</h3><ul class="ls">`+ri.trib.map(t=>`<li>${nm(t)}<em class="${ri.ok.includes(t)?'ok':''}">${ri.ok.includes(t)?'llega por requisito':'solo aporte'}</em></li>`).join('')+'</ul>'}
+else h+=`<p>El informe no declara cursos que aporten: la Práctica articula los aprendizajes anteriores.</p>`;
+pan.innerHTML=h}
+function buildChips(){chips.innerHTML=R().map(r=>`<button class="chip" data-k="${r.k}" aria-pressed="false" style="color:${r.c}"><i style="background:${r.c}"></i><span style="color:var(--ink)">RAG${r.k} · ${r.t}</span></button>`).join('')}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=+b.dataset.k;sel=sel&&sel.t==='r'&&sel.k===k?null:{t:'r',k};apply()});
+svg.addEventListener('click',e=>{const n=e.target.closest('.n');sel=n?(sel&&sel.t==='c'&&sel.id===n.dataset.id?null:{t:'c',id:n.dataset.id}):null;apply()});
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('.n');if(n){e.preventDefault();sel={t:'c',id:n.dataset.id};apply()}}if(e.key==='Escape'){sel=null;apply()}});
+document.getElementById('all').addEventListener('click',()=>{sel=null;apply()});
+const setS=s=>{sch=s;sel=null;document.getElementById('bp').setAttribute('aria-pressed',s==='p');document.getElementById('bi').setAttribute('aria-pressed',s==='i');buildChips();render()};
+document.getElementById('bp').addEventListener('click',()=>setS('p'));
+document.getElementById('bi').addEventListener('click',()=>setS('i'));
+document.getElementById('tpr').addEventListener('change',e=>{showPr=e.target.checked;render()});
+document.getElementById('tap').addEventListener('change',e=>{showAp=e.target.checked;render()});
+document.getElementById('tsg').addEventListener('change',e=>{showSg=e.target.checked;render()});
+function spawn(){if(RM||document.hidden||P.length>16)return;const pl=svg.querySelector('#pl');if(!pl)return;const cand=[...svg.querySelectorAll(sel?'.e.on':'.e')].filter(e=>e.parentNode.style.display!=='none');if(!cand.length)return;const p=cand[Math.random()*cand.length|0],len=p.getTotalLength(),c=document.createElementNS(NS,'circle');c.setAttribute('r',p.dataset.k==='pr'?2.6:3.2);c.setAttribute('class','pu');if(p.dataset.c)c.style.fill=p.dataset.c;if(p.dataset.k==='sg')c.style.fill='#F7A500';pl.appendChild(c);P.push({c,p,len,t0:performance.now(),d:600+len*5})}
+function tick(now){for(let i=P.length-1;i>=0;i--){const q=P[i],t=(now-q.t0)/q.d;if(t>=1||!q.c.isConnected){q.c.remove();P.splice(i,1);continue}const pt=q.p.getPointAtLength(t*q.len);q.c.setAttribute('cx',pt.x.toFixed(1));q.c.setAttribute('cy',pt.y.toFixed(1));q.c.style.opacity=Math.sin(Math.PI*t).toFixed(2)}requestAnimationFrame(tick)}
+const fsb=document.getElementById('fs');
+function setBig(on){document.body.classList.toggle('big',on);fsb.textContent=on?'Salir de pantalla completa':'Pantalla completa';scrollTo(0,0);render()}
+fsb.addEventListener('click',()=>{const on=!document.body.classList.contains('big');if(on){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}setBig(true)}else{if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}setBig(false)}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('big'))setBig(false);else render()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('big')&&!document.fullscreenElement)setBig(false)});
+buildChips();render();
+let lw=box.clientWidth;const ro=new ResizeObserver(()=>{if(Math.abs(box.clientWidth-lw)>8){lw=box.clientWidth;render()}});ro.observe(box);
+if(!RM){setInterval(spawn,200);requestAnimationFrame(tick)}
+}
+</script>
+</body>
+</html>
