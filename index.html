@@ -23,7 +23,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui
 .top .in{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:end}
 h1{font:700 clamp(30px,3.6vw,46px)/1.05 "Josefin Sans",sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .lede{margin:8px 0 0;max-width:68ch;color:#d9ece8;font-size:16px}
-.seg{display:flex;border:1px solid #ffffff66;border-radius:999px;padding:3px;gap:2px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid #ffffff66;border-radius:999px;padding:3px;gap:2px}
 .seg button{font:600 15px "Nunito Sans",sans-serif;color:#fff;background:none;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--acc);color:#1d1d1b}
 .bar{max-width:1440px;margin:0 auto;padding:14px max(2vw,16px) 4px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
@@ -86,6 +86,24 @@ ul.ls li em{font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap
 ul.ls li em.ok{color:light-dark(#1f7a3a,#7ed69a)}
 .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;color:#fff}
 .warn{color:light-dark(#9a5b00,#f7c35a);font-weight:700}
+.tools{display:none;padding-top:8px}
+.editing .tools{display:flex}
+.mini{font:600 14px "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--mut);border-radius:8px;padding:7px 12px;min-height:40px;cursor:pointer}
+.mini[aria-pressed=true]{background:#185755;color:#fff;border-color:#185755}
+.mini:disabled{opacity:.45;cursor:default}
+.mini:focus-visible,.fl :focus-visible,.vn input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.vn{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.vn input,.fl input[type=text],.fl textarea,.fl select{font:400 15px/1.45 "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--mut);border-radius:8px;padding:8px 10px}
+.fl{display:block;margin:12px 0}
+.fl span{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.fl span i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.fl input[type=text],.fl textarea,.fl select{width:100%}
+.fl textarea{resize:vertical}
+.fl input[type=color]{width:64px;height:40px;padding:2px;border:1px solid var(--mut);border-radius:8px;background:var(--bg)}
+.pt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.pt span{width:100%;font-size:14px}
+[contenteditable]{outline:2px dashed #ffffff88;outline-offset:4px;border-radius:4px}
+#net.paint.focus .n:not(.on){opacity:.6}
 body.big .lede,body.big .leg,body.big .note{display:none}
 body.big .top{padding:8px max(1vw,12px)}
 body.big h1{font-size:26px}
@@ -98,9 +116,9 @@ body.big .wrap{padding:6px max(1vw,12px) 10px;grid-template-columns:minmax(0,1fr
 </head>
 <body>
 <header class="top"><div class="in">
-<div><h1>Mapa neuronal del pensum 3224</h1>
-<p class="lede">Tecnología en Gestión Catastral: 38 cursos en 6 niveles, como capas de una red. Las asignaturas nodo son los puntos de control de cada RAG. Las líneas sólidas son prerrequisitos y las punteadas, aportes de un curso a su nodo.</p></div>
-<div class="seg" role="group" aria-label="Esquema de RAG"><button id="bp" aria-pressed="true">Propuesta 6 RAG</button><button id="bi" aria-pressed="false">Informe 7 RAG</button></div>
+<div><h1 id="h1t">Mapa neuronal del pensum 3224</h1>
+<p class="lede" id="led">Tecnología en Gestión Catastral: 38 cursos en 6 niveles, como capas de una red. Las asignaturas nodo son los puntos de control de cada RAG. Las líneas sólidas son prerrequisitos y las punteadas, aportes de un curso a su nodo.</p></div>
+<div class="seg" id="seg" role="group" aria-label="Versión de los RAG"></div>
 </div></header>
 <div class="bar" id="bar">
 <span id="chips" style="display:contents"></span>
@@ -108,8 +126,18 @@ body.big .wrap{padding:6px max(1vw,12px) 10px;grid-template-columns:minmax(0,1fr
 <label class="tog"><input type="checkbox" id="tpr" checked> Prerrequisitos</label>
 <label class="tog"><input type="checkbox" id="tap" checked> Aportes</label>
 <label class="tog"><input type="checkbox" id="tsg"> Requisitos sugeridos</label>
+<button class="chip" id="ed" aria-pressed="false">Editar</button>
 <button class="chip" id="all">Ver todo</button>
 <button class="chip" id="fs" style="background:#F7A500;color:#1d1d1b;border-color:#F7A500">Pantalla completa</button>
+</div>
+<div class="bar tools" id="tools">
+<label class="vn">Versión <input type="text" id="vn" maxlength="60"></label>
+<button class="mini" id="cp">Duplicar versión</button><button class="mini" id="dv">Eliminar versión</button>
+<button class="mini" id="ar">Agregar RAG</button>
+<button class="mini" id="un">Deshacer</button><button class="mini" id="re">Rehacer</button>
+<button class="mini" id="ex">Guardar archivo</button><button class="mini" id="im">Abrir archivo</button><input type="file" id="fi" accept=".json,application/json" hidden>
+<button class="mini" id="xl">Matriz para Excel</button><button class="mini" id="rs">Restaurar original</button>
+<span class="code" id="st" role="status">Los cambios se guardan solos en este navegador</span>
 </div>
 <main class="wrap">
 <section>
@@ -122,7 +150,7 @@ body.big .wrap{padding:6px max(1vw,12px) 10px;grid-template-columns:minmax(0,1fr
 <span><svg width="22" height="22"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></svg>Sin continuidad (no es requisito de nada)</span>
 <span><svg width="22" height="22"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="1 3"/></svg>Sin RAG asignado</span>
 </div>
-<p class="note">Malla: plan 3224 publicado en colmayor.edu.co. Vista "Propuesta 6 RAG": borrador del 11-dic-2026 para el comité. Vista "Informe 7 RAG": nodos y aportes del informe de seguimiento de RA 2026.</p>
+<p class="note">Cursos y prerrequisitos: plan 3224 publicado en colmayor.edu.co. Propuesta 6 RAG: borrador para el comité. Informe 7 RAG: informe de seguimiento de RA 2026.</p>
 </section>
 <aside id="pan" aria-live="polite"></aside>
 </main>
@@ -193,13 +221,36 @@ i:[
 {k:6,c:K[6],t:'Desempeño laboral',d:'Integra conocimientos técnicos, cartográficos, tecnológicos, jurídicos e investigativos en la gestión catastral, en equipo y comunicando resultados.',nodes:['FAI017'],a:[]},
 {k:7,c:K[5],t:'Investigación',d:'Formula preguntas investigables y analiza problemas del territorio con procedimientos básicos de investigación, para sustentar propuestas de solución.',nodes:['TGC555'],a:to(['TGC334','TGC445','FAI015'],'TGC555')}
 ]};
+const P2=[
+['Medición, cuantificación y representación del territorio','Resuelve problemas de medición, cuantificación y representación del territorio, aplicando procedimientos matemáticos, geométricos y estadísticos y técnicas topográficas y de representación gráfica, para producir levantamientos, planos y cálculos interpretados y sustentados.','Levantamiento topográfico de un predio, con cartera, cálculos, plano y memoria de interpretación.'],
+['Análisis de información geoespacial','Analiza información territorial integrando datos espaciales y alfanuméricos provenientes de levantamientos, imágenes y bases de datos, mediante sistemas de información geográfica, fotogrametría y geoestadística, seleccionando las herramientas según la escala, la precisión y las condiciones del territorio, para generar productos documentados que apoyen la toma de decisiones.','Proyecto geoespacial documentado: pregunta, datos, procesos, productos, interpretación y limitaciones.'],
+['Información predial física y económica','Gestiona la información física, económica y fiscal de los predios en los procesos de formación, actualización y conservación catastral, mediante el reconocimiento predial, la calificación de construcciones y la aplicación de metodologías de valoración, verificando la coherencia entre la información gráfica y alfanumérica, su calidad y su trazabilidad.','Expediente predial: ficha, levantamiento de la construcción, calificación, zona homogénea, avalúo y registro de novedades.'],
+['Información jurídica y registral','Relaciona la información jurídica, registral y física de los predios a partir de la interpretación de la normativa catastral y de ordenamiento territorial y de documentos como folios de matrícula inmobiliaria y títulos, para identificar correspondencias o inconsistencias y sustentar actuaciones técnicas dentro de su ámbito de responsabilidad.','Análisis de un caso físico-jurídico, con matriz predio–folio–norma, inconsistencias y actuación técnica sustentada.'],
+['Investigación aplicada al territorio','Formula preguntas investigables y analiza necesidades o problemas del territorio mediante procedimientos básicos de investigación y con la participación de los actores involucrados, para sustentar propuestas de solución catastral o territorial pertinentes al contexto.','Diagnóstico territorial y propuesta de solución.'],
+['Desempeño profesional, ético y comunicativo','Integra los conocimientos técnicos, geoespaciales, prediales, jurídicos e investigativos en actividades de gestión catastral en contextos laborales y comunitarios, trabajando en equipos interdisciplinarios, comunicando por escrito y oralmente los resultados a distintos actores y actuando con ética y reserva en el manejo de la información.','Portafolio de práctica: productos, informe escrito, evaluación del tutor, reflexión crítica y presentación de un caso.']
+];
+S.p.forEach((r,i)=>{r.t=P2[i][0];r.d=P2[i][1];r.ev=P2[i][2]});
+S.p[0].a.push(['TGC551','TGC333']);
+['INS101','INS102','INS103','INS009','INS010'].forEach(x=>S.p[5].a.push([x,'FAI017']));
+const KEY='tgc3224-editor-v1',clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const str=(x,n)=>typeof x==='string'?x.slice(0,n):'';
+function normV(v){const ok=x=>typeof x==='string'&&Object.prototype.hasOwnProperty.call(B,x);
+const rags=(Array.isArray(v.rags)?v.rags:[]).slice(0,20).map((r,i)=>{const nodes=[...new Set((r.nodes||[]).filter(ok))],seen=new Set(nodes),a=[];(r.a||[]).forEach(x=>{if(Array.isArray(x)&&ok(x[0])&&!seen.has(x[0])){seen.add(x[0]);a.push([x[0],nodes.includes(x[1])?x[1]:(nodes[0]||null)])}});
+return{k:i+1,c:/^#[0-9a-f]{6}$/i.test(r.c)?r.c:'#1592A6',t:str(r.t,200),d:str(r.d,3000),ev:str(r.ev,3000),no:str(r.no,5000),nodes,a}});
+return{name:str(v.name,60)||'Versión',rags,sug:(Array.isArray(v.sug)?v.sug:[]).filter(x=>Array.isArray(x)&&ok(x[0])&&ok(x[1])&&x[0]!==x[1]).map(x=>[x[0],x[1]])}}
+function normD(d){if(!d||!Array.isArray(d.v)||!d.v.length)throw Error('formato');const v=d.v.slice(0,30).map(normV);return{title:str(d.title,200)||ORIG.title,lede:str(d.lede,1000),cur:Math.min(Math.max(0,d.cur|0),v.length-1),v}}
+const ORIG={title:document.getElementById('h1t').textContent,lede:document.getElementById('led').textContent,cur:0,v:[{name:'Propuesta 6 RAG',rags:S.p,sug:SUG},{name:'Informe 7 RAG',rags:S.i,sug:SUG}].map(normV)};
+let D=clone(ORIG),edit=false,keep=false,paint='A',hist=[],fut=[],lastKey='',lastT=0;
+try{const s=localStorage.getItem(KEY);if(s)D=normD(JSON.parse(s))}catch(e){}
+const V=()=>D.v[D.cur];
 const svg=document.getElementById('net'),box=document.getElementById('box'),pan=document.getElementById('pan'),chips=document.getElementById('chips');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let sch='p',showPr=true,showAp=true,showSg=false,sel=null,W=1000,H=640,first=true,P=[];
-const edges=()=>{const e=BASE.map(x=>({s:x[0],t:x[1],k:'pr'}));if(showSg)SUG.forEach(x=>e.push({s:x[0],t:x[1],k:'sg'}));return e};
+let showPr=true,showAp=true,showSg=false,sel=null,W=1000,H=640,first=true,P=[];
+const edges=()=>{const e=BASE.map(x=>({s:x[0],t:x[1],k:'pr'}));if(showSg)V().sug.forEach(x=>e.push({s:x[0],t:x[1],k:'sg'}));return e};
 function maps(){const su={},pr={};edges().forEach(e=>{(su[e.s]=su[e.s]||[]).push(e.t);(pr[e.t]=pr[e.t]||[]).push(e.s)});return{su,pr}}
 function reach(id,m){const o=new Set(),st=[id];while(st.length){const x=st.pop();(m[x]||[]).forEach(y=>{if(!o.has(y)){o.add(y);st.push(y)}})}return o}
-const R=()=>S[sch];
+const R=()=>V().rags;
 const ctrlOf=id=>R().filter(r=>r.nodes.includes(id));
 const tribOf=id=>R().filter(r=>r.a.some(x=>x[0]===id));
 const isTr=c=>!!c.tr;
@@ -212,12 +263,12 @@ function layout(){const L=70,Rm=86,T=70,Bm=34,cw=(W-L-Rm)/5;for(let l=1;l<=6;l++
 function pth(a,b){const dx=b.x-a.x;if(dx>4){const x1=a.x+a.r,x2=b.x-b.r,m=(x2-x1)*.5;return`M${x1},${a.y}C${x1+m},${a.y} ${x2-m},${b.y} ${x2},${b.y}`}if(dx<-4){const x1=a.x-a.r,x2=b.x+b.r,m=Math.max(40,(x1-x2)*.5);return`M${x1},${a.y}C${x1-m},${a.y} ${x2+m},${b.y} ${x2},${b.y}`}const bx=a.x+Math.max(a.r,b.r)+52;return`M${a.x+a.r},${a.y}C${bx},${a.y} ${bx},${b.y} ${b.x+b.r},${b.y}`}
 function render(){
 W=Math.max(880,box.clientWidth);H=document.body.classList.contains('big')?Math.round(Math.max(620,innerHeight-box.getBoundingClientRect().top-16)):Math.round(Math.max(620,Math.min(780,W*.6)));layout();P=[];
-const dead=new Set(deadEnds().map(c=>c.id)),nr=new Set(sch==='i'?noRag().map(c=>c.id):[]);
+const dead=new Set(deadEnds().map(c=>c.id)),nr=new Set(noRag().map(c=>c.id));
 let o=`<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="ahp" d="M0,0L8,4L0,8z"/></marker><marker id="as" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="ahs" d="M0,0L8,4L0,8z"/></marker></defs>`;
 for(let l=1;l<=6;l++){const col=C.filter(c=>c.l===l),cr=col.reduce((a,c)=>a+c.c,0);o+=`<text class="ch" x="${col[0].x}" y="26" text-anchor="middle">Nivel ${l}</text><text class="cs" x="${col[0].x}" y="44" text-anchor="middle">${cr} créditos</text>`}
 o+=`<g id="gpr"${showPr?'':' style="display:none"'}>`+BASE.map(([s,t])=>`<path class="e pr" data-k="pr" data-s="${s}" data-t="${t}" style="--l:${B[s].l}" marker-end="url(#ah)" d="${pth(B[s],B[t])}"/>`).join('')+'</g>';
-o+=`<g id="gsg"${showSg?'':' style="display:none"'}>`+SUG.map(([s,t])=>`<path class="e sg" data-k="sg" data-s="${s}" data-t="${t}" style="--l:${B[s].l}" marker-end="url(#as)" d="${pth(B[s],B[t])}"/>`).join('')+'</g>';
-o+=`<g id="gap"${showAp?'':' style="display:none"'}>`+R().map(r=>r.a.map(([s,t])=>`<path class="e ap" data-k="ap" data-r="${r.k}" data-c="${r.c}" data-s="${s}" data-t="${t}" style="--l:${B[s].l};stroke:${r.c}" d="${pth(B[s],B[t])}"/>`).join('')).join('')+'</g>';
+o+=`<g id="gsg"${showSg?'':' style="display:none"'}>`+V().sug.map(([s,t])=>`<path class="e sg" data-k="sg" data-s="${s}" data-t="${t}" style="--l:${B[s].l}" marker-end="url(#as)" d="${pth(B[s],B[t])}"/>`).join('')+'</g>';
+o+=`<g id="gap"${showAp?'':' style="display:none"'}>`+R().map(r=>r.a.filter(x=>x[1]).map(([s,t])=>`<path class="e ap" data-k="ap" data-r="${r.k}" data-c="${r.c}" data-s="${s}" data-t="${t}" style="--l:${B[s].l};stroke:${r.c}" d="${pth(B[s],B[t])}"/>`).join('')).join('')+'</g>';
 o+='<g id="gn">'+C.map(c=>{const ct=ctrlOf(c.id),tb=tribOf(c.id);let cls='n';if(isTr(c))cls+=' tr';if(dead.has(c.id))cls+=' de';if(nr.has(c.id))cls+=' nr';if(ct.length)cls+=' ct';
 let g=`<g class="${cls}" data-id="${c.id}" tabindex="0" role="button" aria-label="${c.n}" style="--l:${c.l}">`;
 if(ct.length)g+=`<circle class="glow" cx="${c.x}" cy="${c.y}" r="${c.r+10}" fill="${ct[0].c}"/>`+(ct[1]?`<circle cx="${c.x}" cy="${c.y}" r="${c.r+4}" fill="none" stroke="${ct[1].c}" stroke-width="4"/>`:'');
@@ -230,7 +281,7 @@ if(first&&!RM){svg.classList.add('intro');setTimeout(()=>svg.classList.remove('i
 function mark(el,c){el.classList.add(...c)}
 function apply(){
 svg.querySelectorAll('.on,.me').forEach(e=>e.classList.remove('on','me'));
-if(!sel){svg.classList.remove('focus');panel0();return}
+svg.classList.toggle('paint',edit&&!!sel&&sel.t==='r');if(!sel){chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));svg.classList.remove('focus');panel0();return}
 svg.classList.add('focus');const on=new Set();const els=[...svg.querySelectorAll('.e')];
 if(sel.t==='c'){const {su,pr}=maps(),up=reach(sel.id,pr),dn=reach(sel.id,su),U=new Set([sel.id,...up]),D=new Set([sel.id,...dn]);[sel.id,...up,...dn].forEach(x=>on.add(x));
 els.forEach(e=>{const s=e.dataset.s,t=e.dataset.t,k=e.dataset.k;if(k!=='ap'){if((U.has(s)&&U.has(t))||(D.has(s)&&D.has(t)))mark(e,['on'])}else if(s===sel.id||t===sel.id){mark(e,['on']);on.add(s);on.add(t)}});panelC(sel.id,up,dn)}
@@ -240,36 +291,85 @@ chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',sel&&se
 const nm=id=>B[id].n;
 const tag=r=>`<span class="tag" style="background:${r.c}">RAG${r.k}</span>`;
 function reachInfo(r){const {pr}=maps();const anc=new Set();r.nodes.forEach(n=>reach(n,pr).forEach(x=>anc.add(x)));const trib=[...new Set(r.a.map(x=>x[0]))];return{trib,ok:trib.filter(t=>anc.has(t))}}
-function panel0(){const {su}=maps(),ot=reach('TGC224',su).size,de=deadEnds(),nr=noRag(),nodes=new Set(R().flatMap(r=>r.nodes));
-pan.innerHTML=`<p class="code">${sch==='p'?'Propuesta 6 RAG':'Informe 7 RAG'}</p><h2>Cómo se conecta la malla</h2>
+function panel0(){if(keep)return;const {su}=maps(),ot=reach('TGC224',su).size,de=deadEnds(),nr=noRag(),nodes=new Set(R().flatMap(r=>r.nodes));
+pan.innerHTML=`<p class="code">${esc(V().name)}</p><h2>Cómo se conecta la malla</h2>
 <div class="kv"><div><b>38</b><small>cursos · 100 créditos</small></div><div><b>${edges().length}</b><small>prerrequisitos${showSg?' (con sugeridos)':''}</small></div><div><b>${nodes.size}</b><small>asignaturas nodo</small></div><div><b>${ot}</b><small>cursos dependen de OT multipropósito</small></div></div>
 <h3>Sin continuidad</h3><p>${de.map(c=>c.n).join(', ')||'Ninguno'}.</p>
 <h3>Sin RAG en esta vista</h3><p>${nr.length?nr.map(c=>c.n).join(', ')+'.':'Todos los cursos aportan a un RAG.'}</p>
-<p class="code" style="margin-top:14px">Toca un curso para ver sus requisitos y aportes, o un RAG para ver su punto de control.</p>`}
-function panelC(id,up,dn){const c=B[id],ct=ctrlOf(id),tb=tribOf(id),{su,pr}=maps();
+<p class="code" style="margin-top:14px">${edit?'Toca un RAG para cambiar su texto, sus nodos y sus aportes, o un curso para definir su papel. El título y la introducción también se editan.':'Toca un curso para ver sus requisitos y aportes, o un RAG para ver su punto de control.'}</p>`}
+function panelC(id,up,dn){if(keep)return;const c=B[id],ct=ctrlOf(id),tb=tribOf(id),{su,pr}=maps();
 let h=`<p class="code">${c.id} · Nivel ${c.l} · ${c.c} créditos · ${hrs(c.h)}</p><h2>${c.n}</h2>`;
+if(edit){h+=`<p class="code">Curso y prerrequisitos fijos (pensum 3224)</p><h3>Papel en cada RAG</h3>`+R().map(r=>{const a=r.a.find(x=>x[0]===id),v=r.nodes.includes(id)?'N':a?'A:'+(a[1]||''):'';const opt=(val,t)=>`<option value="${val}"${val===v?' selected':''}>${esc(t)}</option>`;
+return`<label class="fl"><span><i style="background:${r.c}"></i>RAG${r.k} · ${esc(r.t)}</span><select data-act="role" data-k="${r.k}" data-id="${id}">${opt('','No participa')}${opt('N','Nodo (punto de control)')}${r.nodes.filter(n=>n!==id).map(n=>opt('A:'+n,'Aporta a '+nm(n))).join('')||opt('A:','Aporta (RAG sin nodo)')}</select></label>`}).join('');
+const sg=V().sug.filter(x=>x[1]===id),cand=C.filter(x=>x.l<=c.l&&x.id!==id&&!(PRE[id]||[]).includes(x.id)&&!sg.some(y=>y[0]===x.id));
+h+=`<h3>Requisitos sugeridos</h3>`+(sg.length?'<ul class="ls">'+sg.map(x=>`<li>${nm(x[0])}<button class="mini" data-act="delsug" data-s="${x[0]}" data-id="${id}">Quitar</button></li>`).join('')+'</ul>':'')+`<label class="fl"><span>Agregar sugerencia</span><select data-act="addsug" data-id="${id}"><option value="">Elige un curso…</option>${cand.map(x=>`<option value="${x.id}">N${x.l} · ${x.n}</option>`).join('')}</select></label>`}
 h+=`<ul class="ls"><li>Requisitos<em>${(pr[id]||[]).map(nm).join(', ')||'ninguno'}</em></li><li>Es requisito de<em>${(su[id]||[]).map(nm).join(', ')||'ninguno'}</em></li><li>Cadena anterior<em>${up.size} cursos</em></li><li>Abre en cadena<em>${dn.size} cursos</em></li></ul>`;
-ct.forEach(r=>{const ri=reachInfo(r);h+=`<div class="box" style="--c:${r.c}">${tag(r)} <b>Punto de control</b><p>${r.d}</p><p>Aportes que llegan por requisito: <b>${ri.ok.length} de ${ri.trib.length}</b></p></div>`});
-if(tb.length)h+=`<h3>Aporta a</h3>`+tb.map(r=>`<p>${tag(r)} ${r.nodes.map(nm).join(' / ')}</p>`).join('');
-if(!ct.length&&!tb.length)h+=`<p class="warn">Sin RAG asignado en esta vista.</p>`;
+if(!edit){ct.forEach(r=>{const ri=reachInfo(r);h+=`<div class="box" style="--c:${r.c}">${tag(r)} <b>Punto de control</b><p>${esc(r.d)}</p><p>Aportes que llegan por requisito: <b>${ri.ok.length} de ${ri.trib.length}</b></p></div>`});
+if(tb.length)h+=`<h3>Aporta a</h3>`+tb.map(r=>`<p>${tag(r)} ${r.nodes.map(nm).join(' / ')||'sin nodo asignado'}</p>`).join('')}
+if(!ct.length&&!tb.length)h+=`<p class="warn">Sin RAG asignado en esta versión.</p>`;
 if(!isTr(c)&&c.l<6&&!(su[id]||[]).length)h+=`<p class="warn">No es requisito de ningún curso.</p>`;
 pan.innerHTML=h}
-function panelR(r){const ri=reachInfo(r);let h=`<p class="code">${sch==='p'?'Propuesta 6 RAG':'Informe 7 RAG'}</p><h2 style="color:${r.c}">RAG${r.k}. ${r.t}</h2><p>${r.d}</p>`;
-h+=`<div class="box" style="--c:${r.c}"><b>Punto de control:</b> ${r.nodes.map(nm).join(' y ')}${r.nodes.map(x=>` <span class="code">(N${B[x].l})</span>`).join('')}</div>`;
-if(ri.trib.length){h+=`<h3>Cursos que aportan · ${ri.ok.length} de ${ri.trib.length} llegan por requisito</h3><ul class="ls">`+ri.trib.map(t=>`<li>${nm(t)}<em class="${ri.ok.includes(t)?'ok':''}">${ri.ok.includes(t)?'llega por requisito':'solo aporte'}</em></li>`).join('')+'</ul>'}
-else h+=`<p>El informe no declara cursos que aporten: la Práctica articula los aprendizajes anteriores.</p>`;
+function panelR(r){if(keep)return;const ri=reachInfo(r);let h;
+if(edit){h=`<p class="code">${esc(V().name)}</p><h2>RAG${r.k}</h2>
+<div class="pt" role="group" aria-label="Qué hace tocar un curso"><span>Al tocar un curso en el mapa:</span><button class="mini" data-act="paint" data-v="A" aria-pressed="${paint==='A'}">Aporta</button><button class="mini" data-act="paint" data-v="N" aria-pressed="${paint==='N'}">Es nodo</button></div>
+<label class="fl"><span>Nombre</span><input type="text" data-f="t" maxlength="200" value="${esc(r.t)}"></label>
+<label class="fl"><span>Enunciado</span><textarea data-f="d" rows="7">${esc(r.d)}</textarea></label>
+<label class="fl"><span>Evidencia integradora</span><textarea data-f="ev" rows="3">${esc(r.ev)}</textarea></label>
+<label class="fl"><span>Notas del comité</span><textarea data-f="no" rows="3">${esc(r.no)}</textarea></label>
+<label class="fl"><span>Color</span><input type="color" data-f="c" value="${r.c}"></label>
+<div class="pt"><button class="mini" data-act="up"${r.k===1?' disabled':''}>Subir</button><button class="mini" data-act="down"${r.k===R().length?' disabled':''}>Bajar</button><button class="mini" data-act="delrag">Eliminar RAG</button></div>`}
+else{h=`<p class="code">${esc(V().name)}</p><h2 style="color:${r.c}">RAG${r.k}. ${esc(r.t)}</h2><p>${esc(r.d)}</p>`;if(r.ev)h+=`<h3>Evidencia integradora</h3><p>${esc(r.ev)}</p>`;if(r.no)h+=`<h3>Notas del comité</h3><p style="white-space:pre-wrap">${esc(r.no)}</p>`}
+h+=`<div class="box" style="--c:${r.c}"><b>Punto de control:</b> ${r.nodes.map(x=>`${nm(x)} <span class="code">(N${B[x].l})</span>`).join(' y ')||'<span class="warn">sin nodo asignado</span>'}</div>`;
+if(ri.trib.length)h+=`<h3>Cursos que aportan · ${ri.ok.length} de ${ri.trib.length} llegan por requisito</h3><ul class="ls">`+ri.trib.map(t=>`<li>${nm(t)}<em class="${ri.ok.includes(t)?'ok':''}">${ri.ok.includes(t)?'llega por requisito':'solo aporte'}</em></li>`).join('')+'</ul>';
+else h+=`<p>No hay cursos que aporten a este RAG en esta versión.</p>`;
 pan.innerHTML=h}
-function buildChips(){chips.innerHTML=R().map(r=>`<button class="chip" data-k="${r.k}" aria-pressed="false" style="color:${r.c}"><i style="background:${r.c}"></i><span style="color:var(--ink)">RAG${r.k} · ${r.t}</span></button>`).join('')}
+function buildChips(){chips.innerHTML=R().map(r=>`<button class="chip" data-k="${r.k}" aria-pressed="${!!(sel&&sel.t==='r'&&sel.k===r.k)}" style="color:${r.c}"><i style="background:${r.c}"></i><span style="color:var(--ink)">RAG${r.k} · ${esc(r.t)||'(sin nombre)'}</span></button>`).join('')}
+const $=id=>document.getElementById(id),seg=$('seg');
+function buildSeg(){seg.innerHTML=D.v.map((v,i)=>`<button data-i="${i}" aria-pressed="${i===D.cur}">${esc(v.name)}</button>`).join('');if(document.activeElement!==$('vn'))$('vn').value=V().name}
+function stat(t){$('st').textContent=t}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));stat('Guardado en este navegador, '+new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}))}catch(e){stat('Este navegador no guarda los cambios: usa Guardar archivo')}}
+function head(){if(document.activeElement!==$('h1t'))$('h1t').textContent=D.title;if(document.activeElement!==$('led'))$('led').textContent=D.lede}
+function btns(){$('un').disabled=!hist.length;$('re').disabled=!fut.length;$('dv').disabled=D.v.length<2}
+function refresh(){if(sel&&sel.t==='r'&&!R().some(r=>r.k===sel.k))sel=null;head();buildSeg();buildChips();render();btns()}
+function change(fn,key){const n=Date.now();if(!key||key!==lastKey||n-lastT>1500){hist.push(JSON.stringify(D));if(hist.length>100)hist.shift()}lastKey=key||'';lastT=n;fut=[];fn();D.v.forEach(v=>v.rags.forEach((r,i)=>r.k=i+1));keep=!!key;refresh();keep=false;save()}
+function step(a,b){if(!a.length)return;b.push(JSON.stringify(D));D=JSON.parse(a.pop());lastKey='';if(document.activeElement)document.activeElement.blur();refresh();save()}
+function setRole(r,id,role){if(r.nodes.includes(id)){r.nodes=r.nodes.filter(x=>x!==id);r.a.forEach(x=>{if(x[1]===id)x[1]=r.nodes[0]||null})}r.a=r.a.filter(x=>x[0]!==id);
+if(role==='N'){r.nodes.push(id);r.nodes.sort((x,y)=>B[x].l-B[y].l);r.a.forEach(x=>{if(!x[1])x[1]=id})}
+else if(role[0]==='A'){const t=role.slice(2);r.a.push([id,r.nodes.includes(t)?t:(r.nodes.find(n=>B[n].l>B[id].l)||r.nodes[r.nodes.length-1]||null)])}}
+function pick(id){if(edit&&sel&&sel.t==='r'){const r=R().find(x=>x.k===sel.k),now=r.nodes.includes(id)?'N':r.a.some(x=>x[0]===id)?'A':'';change(()=>setRole(r,id,now===paint?'':paint))}else{sel=sel&&sel.t==='c'&&sel.id===id?null:{t:'c',id};apply()}}
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=+b.dataset.k;sel=sel&&sel.t==='r'&&sel.k===k?null:{t:'r',k};apply()});
-svg.addEventListener('click',e=>{const n=e.target.closest('.n');sel=n?(sel&&sel.t==='c'&&sel.id===n.dataset.id?null:{t:'c',id:n.dataset.id}):null;apply()});
-svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('.n');if(n){e.preventDefault();sel={t:'c',id:n.dataset.id};apply()}}if(e.key==='Escape'){sel=null;apply()}});
-document.getElementById('all').addEventListener('click',()=>{sel=null;apply()});
-const setS=s=>{sch=s;sel=null;document.getElementById('bp').setAttribute('aria-pressed',s==='p');document.getElementById('bi').setAttribute('aria-pressed',s==='i');buildChips();render()};
-document.getElementById('bp').addEventListener('click',()=>setS('p'));
-document.getElementById('bi').addEventListener('click',()=>setS('i'));
-document.getElementById('tpr').addEventListener('change',e=>{showPr=e.target.checked;render()});
-document.getElementById('tap').addEventListener('change',e=>{showAp=e.target.checked;render()});
-document.getElementById('tsg').addEventListener('change',e=>{showSg=e.target.checked;render()});
+svg.addEventListener('click',e=>{const n=e.target.closest('.n');if(n)pick(n.dataset.id);else if(!(edit&&sel&&sel.t==='r')){sel=null;apply()}});
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('.n');if(n){e.preventDefault();const id=n.dataset.id;pick(id);const m=svg.querySelector(`.n[data-id="${id}"]`);if(m)m.focus()}}if(e.key==='Escape'){sel=null;apply()}});
+$('all').addEventListener('click',()=>{sel=null;apply()});
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.cur=+b.dataset.i;sel=null;lastKey='';refresh();save()});
+pan.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f||!sel||sel.t!=='r')return;const k=sel.k,v=e.target.value;change(()=>{R().find(r=>r.k===k)[f]=v},f+k)});
+pan.addEventListener('change',e=>{const t=e.target,a=t.dataset.act;if(a==='role')change(()=>setRole(R().find(r=>r.k===+t.dataset.k),t.dataset.id,t.value));
+if(a==='addsug'&&t.value){showSg=true;$('tsg').checked=true;change(()=>V().sug.push([t.value,t.dataset.id]))}});
+pan.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const a=b.dataset.act;
+if(a==='paint'){paint=b.dataset.v;apply();return}
+if(a==='delsug'){change(()=>{V().sug=V().sug.filter(x=>!(x[0]===b.dataset.s&&x[1]===b.dataset.id))});return}
+const i=sel.k-1;if(a==='delrag'){sel=null;change(()=>R().splice(i,1));return}
+const j=a==='up'?i-1:i+1;sel={t:'r',k:j+1};change(()=>{const l=R();[l[i],l[j]]=[l[j],l[i]]})});
+$('ed').addEventListener('click',()=>{edit=!edit;document.body.classList.toggle('editing',edit);$('ed').textContent=edit?'Terminar edición':'Editar';$('ed').setAttribute('aria-pressed',edit);['h1t','led'].forEach(x=>edit?$(x).setAttribute('contenteditable','plaintext-only'):$(x).removeAttribute('contenteditable'));refresh()});
+$('h1t').addEventListener('input',e=>change(()=>{D.title=e.target.textContent},'title'));
+$('led').addEventListener('input',e=>change(()=>{D.lede=e.target.textContent},'lede'));
+$('h1t').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('vn').addEventListener('input',e=>change(()=>{V().name=e.target.value},'vn'+D.cur));
+$('cp').addEventListener('click',()=>{change(()=>{const v=clone(V());v.name=('Copia de '+v.name).slice(0,60);D.v.push(v);D.cur=D.v.length-1});$('vn').focus();$('vn').select()});
+$('dv').addEventListener('click',()=>{sel=null;change(()=>{D.v.splice(D.cur,1);D.cur=Math.max(0,D.cur-1)})});
+$('ar').addEventListener('click',()=>{const n=R().length;if(n>=20)return;const used=R().map(r=>r.c),c=Object.values(K).find(x=>!used.includes(x))||'#5B6B7A';sel={t:'r',k:n+1};change(()=>R().push({k:n+1,c,t:'Nuevo RAG',d:'',ev:'',no:'',nodes:[],a:[]}))});
+$('un').addEventListener('click',()=>step(hist,fut));$('re').addEventListener('click',()=>step(fut,hist));
+$('rs').addEventListener('click',()=>{sel=null;change(()=>{D=clone(ORIG)});stat('Versiones originales restauradas. Deshacer las recupera')});
+addEventListener('keydown',e=>{if(!edit||!(e.ctrlKey||e.metaKey)||e.target.matches('input,textarea,[contenteditable]'))return;const k=e.key.toLowerCase();if(k==='z'&&!e.shiftKey){e.preventDefault();step(hist,fut)}else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();step(fut,hist)}});
+function down(name,txt,type){const u=URL.createObjectURL(new Blob([txt],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+const day=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+$('ex').addEventListener('click',()=>down(day()+'_Mapa_RAG_TGC.json',JSON.stringify(D,null,1),'application/json'));
+$('xl').addEventListener('click',()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const rows=[['Nivel','Código','Curso','Créditos',...R().map(r=>`RAG${r.k}. ${r.t}`)],...C.map(c=>[c.l,c.id,c.n,c.c,...R().map(r=>r.nodes.includes(c.id)?'Nodo':r.a.some(x=>x[0]===c.id)?'Aporta':'')])];down(day()+'_Matriz_Cursos_RAG.csv','\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv')});
+$('im').addEventListener('click',()=>$('fi').click());
+$('fi').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=normD(JSON.parse(await f.text()));sel=null;change(()=>{D=d});stat('Archivo abierto: '+f.name)}catch(x){stat('Ese archivo no es una versión de este mapa. No se cambió nada')}});
+$('tpr').addEventListener('change',e=>{showPr=e.target.checked;render()});
+$('tap').addEventListener('change',e=>{showAp=e.target.checked;render()});
+$('tsg').addEventListener('change',e=>{showSg=e.target.checked;render()});
 function spawn(){if(RM||document.hidden||P.length>16)return;const pl=svg.querySelector('#pl');if(!pl)return;const cand=[...svg.querySelectorAll(sel?'.e.on':'.e')].filter(e=>e.parentNode.style.display!=='none');if(!cand.length)return;const p=cand[Math.random()*cand.length|0],len=p.getTotalLength(),c=document.createElementNS(NS,'circle');c.setAttribute('r',p.dataset.k==='pr'?2.6:3.2);c.setAttribute('class','pu');if(p.dataset.c)c.style.fill=p.dataset.c;if(p.dataset.k==='sg')c.style.fill='#F7A500';pl.appendChild(c);P.push({c,p,len,t0:performance.now(),d:600+len*5})}
 function tick(now){for(let i=P.length-1;i>=0;i--){const q=P[i],t=(now-q.t0)/q.d;if(t>=1||!q.c.isConnected){q.c.remove();P.splice(i,1);continue}const pt=q.p.getPointAtLength(t*q.len);q.c.setAttribute('cx',pt.x.toFixed(1));q.c.setAttribute('cy',pt.y.toFixed(1));q.c.style.opacity=Math.sin(Math.PI*t).toFixed(2)}requestAnimationFrame(tick)}
 const fsb=document.getElementById('fs');
@@ -277,7 +377,7 @@ function setBig(on){document.body.classList.toggle('big',on);fsb.textContent=on?
 fsb.addEventListener('click',()=>{const on=!document.body.classList.contains('big');if(on){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}setBig(true)}else{if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}setBig(false)}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('big'))setBig(false);else render()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('big')&&!document.fullscreenElement)setBig(false)});
-buildChips();render();
+refresh();
 let lw=box.clientWidth;const ro=new ResizeObserver(()=>{if(Math.abs(box.clientWidth-lw)>8){lw=box.clientWidth;render()}});ro.observe(box);
 if(!RM){setInterval(spawn,200);requestAnimationFrame(tick)}
 }
