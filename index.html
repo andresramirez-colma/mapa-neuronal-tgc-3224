@@ -223,6 +223,54 @@ body.big .tabs{display:none}
 @media(max-width:1180px){.lvg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.lvg{grid-template-columns:minmax(0,1fr)}.fl2 input{width:100%}}
 @media print{.tabs{display:none}}
+.mg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.mt{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
+.mt b{display:block;font:700 34px/1 "Josefin Sans",sans-serif;color:var(--ink)}
+.mt span{display:block;font-size:13.5px;color:var(--ink);margin-top:6px;font-weight:600}
+.mt small{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.3}
+.mc{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 18px 12px;margin:0 0 16px}
+.mc h3{font:700 19px "Josefin Sans",sans-serif;margin:0 0 2px}
+.mc>p.code{margin:0 0 12px}
+.m2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.br{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.br .lb2{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;line-height:1.2}.br .lb2 small{font-weight:600;color:var(--mut)}
+.br .lb2 i{width:11px;height:11px;border-radius:50%;flex:none}
+.br .tr2{height:14px;border-radius:0 4px 4px 0;background:transparent;position:relative;border-left:1px solid var(--mut)}
+.br .bf{height:100%;border-radius:0 4px 4px 0;min-width:2px}
+.br .vl{font-size:13px;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.br .vl em{font-style:normal;color:var(--mut)}
+.hm{border-collapse:separate;border-spacing:2px;width:100%;font-size:13px}
+.hm th{font-weight:700;padding:4px 6px;text-align:center}
+.hm tbody th{text-align:left;white-space:nowrap}
+.hm tbody th i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.hm td{height:34px;text-align:center;border-radius:6px;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--hmc) var(--p),var(--bg));color:var(--ink);border:1px solid var(--rule);position:relative}
+.hm td.hi{color:light-dark(#fff,#0a2423);font-weight:700}
+.hm td.nd2::after{content:"";position:absolute;inset:3px;border:2px solid var(--ink);border-radius:4px;pointer-events:none}
+.hm td.z{background:var(--bg);color:var(--mut)}
+:root{--hmc:light-dark(#185755,#8cc3ba)}
+.hml{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12.5px;color:var(--mut);margin-top:8px}
+.hml .sc{display:inline-flex;gap:2px}.hml .sc i{width:22px;height:12px;border-radius:2px;display:inline-block}
+.nt{width:100%;border-collapse:collapse;font-size:13.5px}
+.nt th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--rule)}
+.nt td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:middle;font-variant-numeric:tabular-nums}
+.nt td.n{text-align:right}
+.nt .ib{display:inline-block;height:9px;border-radius:0 3px 3px 0;background:var(--hmc);vertical-align:middle;margin-left:6px}
+.nt i.d{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:2px}
+.al{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.al li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;background:var(--bg);border:1px solid var(--rule);border-left:5px solid var(--st);border-radius:10px;padding:9px 12px}
+.al .ic{font:700 12px "Nunito Sans",sans-serif;color:#1d1d1b;background:var(--st);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.al li.st-crit .ic{color:#fff}
+.al b{font-size:14px}.al small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.f2{width:100%;border-collapse:collapse;font-size:13.5px}
+.f2 th{text-align:left;font-size:12.5px;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--rule)}
+.f2 td{padding:8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.f2 .pd{display:inline-block;font-size:12px;font-weight:700;border:1px dashed var(--mut);color:var(--mut);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.mc details{margin-top:10px}.mc details summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--mut)}
+.dt{border-collapse:collapse;font-size:13px;margin-top:6px}.dt th,.dt td{border:1px solid var(--rule);padding:4px 8px;text-align:left}.dt td{font-variant-numeric:tabular-nums}
+.mtip{position:fixed;z-index:20;pointer-events:none;max-width:280px;background:var(--band);color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.35;box-shadow:0 6px 18px #0003;opacity:0;transition:opacity .1s}
+.mtip.v{opacity:1}
+@media(max-width:1180px){.mg{grid-template-columns:repeat(3,minmax(0,1fr))}.m2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.mg{grid-template-columns:repeat(2,minmax(0,1fr))}.br{grid-template-columns:110px minmax(0,1fr) auto}.ntw{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -231,7 +279,7 @@ body.big .tabs{display:none}
 <p class="lede" id="led">Cómo los 38 cursos del pensum llevan a los 6 RAG del programa y en qué cursos nodo se verifica cada uno. Versión aprobada por el comité curricular el 17 de diciembre de 2026.</p></div>
 <div class="seg" id="seg" role="group" aria-label="Versión de los RAG"></div>
 </div></header>
-<nav class="tabs" id="tabs" aria-label="Secciones"><div class="in" role="tablist"><button role="tab" data-t="res" aria-selected="true">Resumen</button><button role="tab" data-t="map" aria-selected="false">Mapa de la red</button><button role="tab" data-t="rag" aria-selected="false">Los 6 RAG</button><button role="tab" data-t="cur" aria-selected="false">Cursos por nivel</button></div></nav>
+<nav class="tabs" id="tabs" aria-label="Secciones"><div class="in" role="tablist"><button role="tab" data-t="res" aria-selected="true">Resumen</button><button role="tab" data-t="map" aria-selected="false">Mapa de la red</button><button role="tab" data-t="rag" aria-selected="false">Los 6 RAG</button><button role="tab" data-t="cur" aria-selected="false">Cursos por nivel</button><button role="tab" data-t="met" aria-selected="false">Métricas</button></div></nav>
 <div class="view" id="v-res"><section class="sum vw" id="sum"></section></div>
 <div class="view" id="v-map" hidden>
 <div class="bar" id="bar">
@@ -272,6 +320,7 @@ body.big .tabs{display:none}
 </div>
 <div class="view" id="v-rag" hidden></div>
 <div class="view" id="v-cur" hidden></div>
+<div class="view" id="v-met" hidden></div>
 <script>
 {
 const NS='http://www.w3.org/2000/svg';
@@ -463,7 +512,7 @@ function stat(t){$('st').textContent=t}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D));stat('Guardado en este navegador, '+new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}))}catch(e){stat('Este navegador no guarda los cambios: usa Guardar archivo')}}
 function head(){if(document.activeElement!==$('h1t'))$('h1t').textContent=D.title;if(document.activeElement!==$('led'))$('led').textContent=D.lede}
 function btns(){$('un').disabled=!hist.length;$('re').disabled=!fut.length;$('dv').disabled=D.v.length<2}
-function refresh(){if(sel&&sel.t==='r'&&!R().some(r=>r.k===sel.k))sel=null;head();buildSeg();buildChips();buildSum();if(typeof buildRag==='function'){buildRag();buildCur()}render();btns()}
+function refresh(){if(sel&&sel.t==='r'&&!R().some(r=>r.k===sel.k))sel=null;head();buildSeg();buildChips();buildSum();if(typeof buildRag==='function'){buildRag();buildCur();buildMet()}render();btns()}
 function change(fn,key){const n=Date.now();if(!key||key!==lastKey||n-lastT>1500){hist.push(JSON.stringify(D));if(hist.length>100)hist.shift()}lastKey=key||'';lastT=n;fut=[];fn();D.v.forEach(v=>v.rags.forEach((r,i)=>r.k=i+1));keep=!!key;refresh();keep=false;save()}
 function step(a,b){if(!a.length)return;b.push(JSON.stringify(D));D=JSON.parse(a.pop());lastKey='';if(document.activeElement)document.activeElement.blur();refresh();save()}
 function setRole(r,id,role){if(r.nodes.includes(id)){r.nodes=r.nodes.filter(x=>x!==id);r.a.forEach(x=>{if(x[1]===id)x[1]=r.nodes[0]||null})}r.a=r.a.filter(x=>x[0]!==id);
@@ -502,12 +551,12 @@ const kp=[[C.length,'cursos en 6 niveles','cur'],[r.length,'RAG del programa','r
 const txt=fin?`Los <b>${C.length} cursos</b> del pensum 3224 llevan al estudiante hacia <b>${r.length} RAG</b>. Cada RAG se verifica en sus <b>cursos nodo</b> con los <b>RA aprobados</b> por el comité curricular el 17-dic-2026; los demás cursos aportan y llegan al primer nodo de un nivel superior. Formulación de Proyectos y Práctica Laboral reúnen casi todos los RAG al final de la carrera.`:`Estás viendo la versión «${esc(V().name)}»: ${r.length} RAG con ${nodes.length} cursos nodo. Para ver los RA aprobados, cambia a la versión final.`;
 let mx='<table class="mx"><thead><tr><th></th>'+nodes.map(n=>`<th><button data-c="${n}">${esc(B[n].s)}<small>N${B[n].l}</small></button></th>`).join('')+'</tr></thead><tbody>'+r.map(x=>'<tr><th><button data-r="'+x.k+'"><i style="background:'+x.c+'"></i>RAG'+x.k+'</button></th>'+nodes.map(n=>{if(!x.nodes.includes(n))return'<td></td>';const ra=fin&&RAOK[n]?RAOK[n].map((q,i)=>q[0]===x.k?'RA'+(i+1):null).filter(Boolean):[];return `<td class="y" style="--c:${x.c}"><button data-c="${n}" title="${esc(B[n].n)} · RAG${x.k}">${ra.length?ra.join(' '):'●'}</button></td>`}).join('')+'</tr>').join('')+'</tbody></table>';
 const was=$('sum').querySelector('details'),open=was?was.open:true;
-$('sum').innerHTML=`<details${open?' open':''}><summary>Resumen</summary><div class="sumg"><div><p>${txt}</p><div class="kpi">${kp.map(k=>`<button data-go="${k[2]}"><b>${k[0]}</b><span>${k[1]}</span></button>`).join('')}</div><p class="how">Cómo usarlo: <b>Mapa de la red</b> muestra los 38 cursos conectados (acerca con + y −, Ctrl + rueda o doble clic, y arrastra para moverte); <b>Los 6 RAG</b> resume cada RAG con sus nodos y RA; <b>Cursos por nivel</b> es la lista para buscar un curso. Toca una cifra o una celda de la tabla para ir directo. El enlace de la barra de direcciones abre la misma vista.</p></div><div class="mxw"><p style="margin:2px 0 4px;font-weight:700">Qué RA evalúa cada RAG en cada curso nodo</p>${mx}</div></div></details>`}
+$('sum').innerHTML=`<details${open?' open':''}><summary>Resumen</summary><div class="sumg"><div><p>${txt}</p><div class="kpi">${kp.map(k=>`<button data-go="${k[2]}"><b>${k[0]}</b><span>${k[1]}</span></button>`).join('')}</div><p class="how">Cómo usarlo: <b>Mapa de la red</b> muestra los 38 cursos conectados (acerca con + y −, Ctrl + rueda o doble clic, y arrastra para moverte); <b>Los 6 RAG</b> resume cada RAG con sus nodos y RA; <b>Cursos por nivel</b> es la lista para buscar un curso. <b>Métricas</b> reúne los indicadores y las alertas para el comité. Toca una cifra o una celda de la tabla para ir directo. El enlace de la barra de direcciones abre la misma vista.</p></div><div class="mxw"><p style="margin:2px 0 4px;font-weight:700">Qué RA evalúa cada RAG en cada curso nodo</p>${mx}</div></div></details>`}
 $('sum').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go){const [t,f]=b.dataset.go.split(':');if(f){CF=f;if($('cq'))$('cq').value='';buildCur()}setTab(t);return}if(b.dataset.c)goCourse(b.dataset.c);else if(b.dataset.r)goRag(+b.dataset.r)});
 function findC(v){v=(v||'').trim().toLowerCase();if(!v)return null;const nn=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const q=nn(v);return C.find(c=>nn(c.n)===q)||C.find(c=>nn(c.n).includes(q)||c.id.toLowerCase()===q)}
 $('q').addEventListener('change',e=>{const c=findC(e.target.value);if(c){sel={t:'c',id:c.id};apply();centerOn(c.id);e.target.value=''}else say('No encontré ese curso')});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.dispatchEvent(new Event('change'))}});
-let TAB='res';const TABS={res:'v-res',map:'v-map',rag:'v-rag',cur:'v-cur'},TNAME={res:'resumen',map:'mapa',rag:'rag',cur:'cursos'};
+let TAB='res';const TABS={res:'v-res',map:'v-map',rag:'v-rag',cur:'v-cur',met:'v-met'},TNAME={res:'resumen',map:'mapa',rag:'rag',cur:'cursos',met:'metricas'};
 function setTab(t,fromH){if(!TABS[t])t='res';TAB=t;Object.entries(TABS).forEach(([k,id])=>{$(id).hidden=k!==t});document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t?'true':'false'));
 if(t==='map'){render();apply()}else if(!fromH){try{history.replaceState(null,'','#'+TNAME[t])}catch(e){}}if(!fromH)scrollTo({top:0,behavior:'auto'})}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
@@ -533,6 +582,51 @@ return `<button class="cu${ro.k==='nodo'?' nodo':''}" data-c="${c.id}" data-k="$
 function curFilter(){const q=($('cq').value||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();document.querySelectorAll('#v-cur .cu').forEach(b=>b.classList.toggle('off',(CF!=='all'&&b.dataset.k!==CF)||(q&&!b.dataset.q.includes(q))))}
 $('v-cur').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){CF=f.dataset.f;document.querySelectorAll('#v-cur [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===f?'true':'false'));curFilter();return}const b=e.target.closest('.cu');if(b)goCourse(b.dataset.c)});
 $('v-cur').addEventListener('input',e=>{if(e.target.id==='cq')curFilter()});
+
+const hN=h=>+(h.replace(/\D/g,''))||0,pc=(a,b)=>b?Math.round(a/b*100):0,fmt=n=>String(Math.round(n*10)/10).replace('.',',');
+function metData(){const r=R(),fin=isFin(),tot=C.reduce((a,c)=>a+c.c,0);
+const withR=C.filter(c=>ctrlOf(c.id).length||tribOf(c.id).length),crR=withR.reduce((a,c)=>a+c.c,0);
+const rows=r.map(x=>{const ri=reachInfo(x),inv=[...new Set([...x.nodes,...ri.trib])],cr=inv.reduce((a,id)=>a+B[id].c,0),lv=[1,2,3,4,5,6].map(l=>({l,cr:inv.filter(id=>B[id].l===l).reduce((a,id)=>a+B[id].c,0),n:inv.filter(id=>B[id].l===l).length,nodo:x.nodes.some(id=>B[id].l===l)}));
+const ls=inv.map(id=>B[id].l);return{x,ri,inv,cr,lv,ra:fin?raOf(x.k).length:null,first:ls.length?Math.min(...ls):null,nodeL:x.nodes.map(id=>B[id].l)}});
+const trib=rows.reduce((a,o)=>a+o.ri.trib.length,0),ok=rows.reduce((a,o)=>a+o.ri.ok.length,0);
+const nodes=[...new Set(r.flatMap(x=>x.nodes))].sort((a,b)=>B[a].l-B[b].l).map(id=>{const rg=ctrlOf(id),ra=fin&&RAOK[id]?RAOK[id].length:null,inc=new Set();r.forEach(x=>x.a.forEach(a=>{if(a[1]===id)inc.add(a[0])}));return{id,rg,ra,cr:B[id].c,h:hN(B[id].h),inc:inc.size,rpc:ra==null?null:ra/B[id].c}});
+const ragsPer=withR.reduce((a,c)=>a+new Set([...ctrlOf(c.id),...tribOf(c.id)]).size,0)/Math.max(1,withR.length);
+return{r,fin,tot,withR,crR,rows,trib,ok,nodes,ragsPer,sin:C.filter(c=>!ctrlOf(c.id).length&&!tribOf(c.id).length)}}
+function buildMet(){const m=metData(),mx=Math.max(1,...m.rows.map(o=>o.cr)),hmx=Math.max(1,...m.rows.flatMap(o=>o.lv.map(v=>v.cr)));
+const raS=m.fin?m.rows.map(o=>o.ra):[];const tiles=[
+[pc(m.withR.length,C.length)+' %','Cursos conectados a un RAG',`${m.withR.length} de ${C.length} cursos aportan a un RAG o son nodo.`],
+[pc(m.crR,m.tot)+' %','Créditos conectados a un RAG',`${m.crR} de ${m.tot} créditos del plan.`],
+[pc(m.ok,m.trib)+' %','Aportes alineados con prerrequisitos',`${m.ok} de ${m.trib} cursos que aportan llegan a su nodo por la cadena de requisitos.`],
+[m.fin?`${Math.min(...raS)}–${Math.max(...raS)}`:'—','RA aprobados por RAG',m.fin?`Mínimo y máximo de RA que evalúan cada RAG (${raS.reduce((a,b)=>a+b,0)} asignaciones RA–RAG).`:'Solo en la versión final.'],
+[fmt(m.ragsPer),'RAG por curso conectado','Promedio de RAG (como nodo o aporte) en cada curso con RAG.']];
+const bar=(o,v,max,txt,tip)=>`<div class="lb2" title="RAG${o.x.k} · ${esc(o.x.t)}"><i style="background:${o.x.c}"></i><span>RAG${o.x.k} <small>${esc(o.x.t.split(' ').slice(0,2).join(' ').replace(/,$/,''))}</small></span></div><div class="tr2" data-tip="${esc(tip)}"><div class="bf" style="width:${max?v/max*100:0}%;background:${o.x.c}${v?'':';min-width:0'}"></div></div><div class="vl">${txt}</div>`;
+let h=`<div class="vw"><div class="vh"><h2>Métricas del ejercicio</h2><p>Indicadores calculados con los datos del mapa en la versión «${esc(V().name)}»: estructura del plan 3224, RAG, cursos nodo y RA aprobados. Se recalculan solos si cambian los nodos o los aportes. Las métricas de logro de los estudiantes están al final, como fase 2.</p></div>
+<div class="mg">${tiles.map(t=>`<div class="mt"><b>${t[0]}</b><span>${t[1]}</span><small>${t[2]}</small></div>`).join('')}</div>
+<div class="m2"><section class="mc"><h3>Soporte de cada RAG en el plan</h3><p class="code">Créditos de los cursos que aportan al RAG o lo verifican (de ${m.tot} créditos).</p><div class="br">${m.rows.map(o=>bar(o,o.cr,mx,`${o.cr} cr <em>· ${o.inv.length} curso${o.inv.length===1?'':'s'}</em>`,`RAG${o.x.k}: ${o.cr} créditos (${pc(o.cr,m.tot)} % del plan) en ${o.inv.length} cursos: ${o.ri.trib.length} aportan y ${o.x.nodes.length} son nodo.`)).join('')}</div>
+<details><summary>Ver los datos en tabla</summary><table class="dt"><tr><th>RAG</th><th>Créditos</th><th>% del plan</th><th>Cursos que aportan</th><th>Cursos nodo</th>${m.fin?'<th>RA que lo evalúan</th>':''}</tr>${m.rows.map(o=>`<tr><td>RAG${o.x.k}</td><td>${o.cr}</td><td>${pc(o.cr,m.tot)} %</td><td>${o.ri.trib.length}</td><td>${o.x.nodes.length}</td>${m.fin?`<td>${o.ra}</td>`:''}</tr>`).join('')}</table></details></section>
+<section class="mc"><h3>Aportes que llegan por prerrequisitos</h3><p class="code">De los cursos que aportan a cada RAG, cuántos son requisito (directo o en cadena) de su curso nodo.</p><div class="br">${m.rows.map(o=>{const t=o.ri.trib.length,k=o.ri.ok.length;return bar(o,k,Math.max(1,t),t?`${pc(k,t)} % <em>· ${k} de ${t}</em>`:'<em>sin aportes</em>',t?`RAG${o.x.k}: ${k} de ${t} aportes llegan por requisito. Sin requisito: ${o.ri.trib.filter(id=>!o.ri.ok.includes(id)).map(id=>B[id].s).join(', ')||'ninguno'}.`:`RAG${o.x.k}: ningún curso aporta a este RAG.`)}).join('')}</div>
+<details><summary>Ver los datos en tabla</summary><table class="dt"><tr><th>RAG</th><th>Aportes</th><th>Llegan por requisito</th><th>%</th><th>Sin requisito</th></tr>${m.rows.map(o=>`<tr><td>RAG${o.x.k}</td><td>${o.ri.trib.length}</td><td>${o.ri.ok.length}</td><td>${pc(o.ri.ok.length,o.ri.trib.length)} %</td><td>${o.ri.trib.filter(id=>!o.ri.ok.includes(id)).map(id=>esc(B[id].s)).join(', ')}</td></tr>`).join('')}</table></details></section></div>
+<section class="mc"><h3>Trayectoria de cada RAG por nivel</h3><p class="code">Créditos que trabajan cada RAG en cada nivel. El recuadro marca el nivel donde está su curso nodo (donde se verifica).</p><div class="ntw"><table class="hm"><thead><tr><th></th>${[1,2,3,4,5,6].map(l=>`<th>N${l}</th>`).join('')}<th style="text-align:left">Lectura</th></tr></thead><tbody>${m.rows.map(o=>`<tr><th><i style="background:${o.x.c}"></i>RAG${o.x.k}</th>${o.lv.map(v=>{const p=Math.round(v.cr/hmx*85)+10;return v.cr?`<td class="${p>55?'hi':''}${v.nodo?' nd2':''}" style="--p:${p}%" data-tip="RAG${o.x.k} · nivel ${v.l}: ${v.cr} créditos en ${v.n} curso${v.n>1?'s':''}${v.nodo?' · aquí está su curso nodo':''}">${v.cr}</td>`:`<td class="z${v.nodo?' nd2':''}" data-tip="RAG${o.x.k} · nivel ${v.l}: ningún curso">·</td>`}).join('')}<td style="text-align:left;background:none;border:0;color:var(--mut);font-size:12.5px">${o.first?`Empieza en N${o.first} · se verifica en N${[...new Set(o.nodeL)].sort().join(', N')}`:'—'}</td></tr>`).join('')}</tbody></table></div>
+<div class="hml"><span>Menos créditos</span><span class="sc">${[18,36,54,72,90].map(p=>`<i style="background:color-mix(in srgb,var(--hmc) ${p}%,var(--bg))"></i>`).join('')}</span><span>Más créditos</span><span>▢ nivel del curso nodo</span></div></section>
+<section class="mc"><h3>Carga de verificación de los cursos nodo</h3><p class="code">Cuánto debe verificar cada curso nodo frente a su tamaño. «RA por crédito» alto indica mucho que evaluar en poco tiempo.</p><div class="ntw"><table class="nt"><thead><tr><th>Curso nodo</th><th>Nivel</th><th>RAG que verifica</th><th class="n">Créditos</th><th class="n">h/semana</th><th class="n">RA aprobados</th><th class="n">RA por crédito</th><th class="n">Cursos que le llegan</th></tr></thead><tbody>${(()=>{const rx=Math.max(...m.nodes.map(n=>n.rpc||0),.01);return m.nodes.map(n=>`<tr><td><b>${esc(B[n.id].n)}</b></td><td>N${B[n.id].l}</td><td>${n.rg.map(x=>`<i class="d" style="background:${x.c}" title="RAG${x.k}"></i>`).join('')} ${n.rg.map(x=>'RAG'+x.k).join(', ')}</td><td class="n">${n.cr}</td><td class="n">${n.h}</td><td class="n">${n.ra==null?'—':n.ra}</td><td class="n">${n.rpc==null?'—':fmt(n.rpc)}<span class="ib" style="width:${n.rpc==null?0:n.rpc/rx*60}px"></span></td><td class="n">${n.inc}</td></tr>`).join('')})()}</tbody></table></div></section>`;
+const al=[];m.rows.forEach(o=>{if(!o.ri.trib.length)al.push(['crit','Crítico',`RAG${o.x.k} no tiene cursos que aporten`,'Solo se trabaja en su curso nodo: el estudiante llega a la verificación sin preparación previa. Regla: 0 aportes.']);else if(pc(o.ri.ok.length,o.ri.trib.length)<50)al.push(['warn','Atención',`RAG${o.x.k}: solo ${pc(o.ri.ok.length,o.ri.trib.length)} % de los aportes llega por prerrequisitos`,'Los demás cursos aportan, pero el pensum no garantiza que se cursen antes del nodo. Regla: menos del 50 %.']);if(m.fin&&o.ra===1)al.push(['warn','Atención',`RAG${o.x.k} se evalúa con un solo RA`,'Una sola evidencia sostiene todo el RAG. Regla: 1 RA.'])});
+m.nodes.forEach(n=>{if(n.rg.length>=4&&n.cr<=2)al.push(['ser','Revisar',`${B[n.id].n} verifica ${n.rg.length} RAG con ${n.cr} créditos (${n.h} h/semana)`,'Mucha carga de evaluación para el tamaño del curso. Regla: 4 o más RAG y 2 créditos o menos.'])});
+if(m.sin.length)al.push(['warn','Atención',`${m.sin.length} cursos sin RAG (${m.sin.reduce((a,c)=>a+c.c,0)} créditos)`,m.sin.map(c=>esc(c.n)).join(', ')+'. Regla: el curso no aporta a ningún RAG ni es nodo.']);
+const ST={crit:'#dc3c3d',ser:'#f18a59',warn:'#fbb315'},IC={crit:'✕',ser:'!',warn:'▲'};
+h+=`<section class="mc"><h3>Alertas para el comité (${al.length})</h3><p class="code">Salen de reglas fijas sobre los datos del mapa; cada alerta dice su regla.</p><ul class="al">${al.map(a=>`<li class="st-${a[0]}" style="--st:${ST[a[0]]}"><span class="ic">${IC[a[0]]} ${a[1]}</span><div><b>${a[2]}</b><small>${a[3]}</small></div></li>`).join('')||'<li style="--st:#0aac23"><span class="ic">✓ Bien</span><div><b>Sin alertas en esta versión</b></div></li>'}</ul></section>`;
+h+=`<section class="mc"><h3>Fase 2: métricas de logro (requieren datos)</h3><p class="code">Miden si los estudiantes alcanzan los RA y RAG. Se activan cuando haya evaluaciones; solo se publicarían cifras agregadas, nunca datos de estudiantes.</p><div class="ntw"><table class="f2"><thead><tr><th>Métrica</th><th>Cómo se calcula</th><th>Fuente</th><th>Estado</th></tr></thead><tbody>${[
+['Logro de cada RA en los cursos nodo','% de estudiantes con 3,0 o más en las evidencias de cada RA, por grupo y semestre','Plataforma de Evaluación RA (rúbricas por criterio)'],
+['Nivel de logro de cada RAG','% en básico, intermedio y avanzado en la evidencia integradora del RAG','Rúbrica del RAG en su curso nodo, según el calendario de evaluación'],
+['Avance de la cohorte hacia cada RAG','% de la cohorte que ya aprobó los cursos que aportan antes de llegar al nodo','Academia (historial de notas, agregado)'],
+['Aprobación y repitencia en la cadena','% de aprobación de cada curso que aporta y del nodo; dónde se pierden estudiantes','Academia y planillas de cierre'],
+['Coherencia con Saber TyT','Resultado del programa en cada competencia del ICFES frente al RAG relacionado','Informe Saber TyT del ICFES'],
+['Desempeño en la práctica','Calificación del tutor por RAG en la evaluación final de práctica','DC-FR-069 adaptado a los RAG (pendiente)']
+].map(f=>`<tr><td><b>${f[0]}</b></td><td>${f[1]}</td><td>${f[2]}</td><td><span class="pd">Pendiente de datos</span></td></tr>`).join('')}</tbody></table></div></section></div>`;
+$('v-met').innerHTML=h}
+const mtip=document.createElement('div');mtip.className='mtip';document.body.appendChild(mtip);
+$('v-met').addEventListener('pointerover',e=>{const t=e.target.closest('[data-tip]');if(!t){mtip.classList.remove('v');return}mtip.textContent=t.dataset.tip;mtip.classList.add('v')});
+$('v-met').addEventListener('pointermove',e=>{if(!mtip.classList.contains('v'))return;let x=e.clientX+14,y=e.clientY+14;if(x+290>innerWidth)x=e.clientX-300;mtip.style.left=x+'px';mtip.style.top=y+'px'});
+$('v-met').addEventListener('pointerleave',()=>mtip.classList.remove('v'));
 
 function fromHash(){const m=decodeURIComponent((location.hash||'').slice(1));const t=Object.keys(TNAME).find(k=>TNAME[k]===m.toLowerCase());if(t){setTab(t,true);return}if(B[m]){setTab('map',true);sel={t:'c',id:m};apply();setTimeout(()=>centerOn(m),300);return}const k=+(m.match(/^RAG(\d)$/)||[])[1];if(k&&R().some(r=>r.k===k)){setTab('map',true);sel={t:'r',k};apply();return}setTab('res',true)}
 function pick(id){if(edit&&sel&&sel.t==='r'){const r=R().find(x=>x.k===sel.k),now=r.nodes.includes(id)?'N':r.a.some(x=>x[0]===id)?'A':'';change(()=>setRole(r,id,now===paint?'':paint))}else{sel=sel&&sel.t==='c'&&sel.id===id?null:{t:'c',id};apply()}}
